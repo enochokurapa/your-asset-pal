@@ -9,132 +9,46 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Menu, X, Facebook, Instagram, Linkedin, Youtube, Twitter, Send, MessageCircle, Music2, UserRound, ChevronDown, LogIn, UserPlus } from "lucide-react";
 
 const nav = [
-  { to: "/features", label: "Features" },
-  { to: "/solutions", label: "Solutions" },
-  { to: "/pricing", label: "Pricing" },
-  { to: "/contact", label: "Contact" },
+ {to:"/features",label:"Features"},{to:"/solutions",label:"Solutions"},{to:"/industries",label:"Industries"},{to:"/pricing",label:"Pricing"},{to:"/contact",label:"Contact"}
 ] as const;
 
-export function PublicHeader() {
-  const [open, setOpen] = useState(false);
-  const [profileOpen,setProfileOpen]=useState(false);
-  const profileRef=useRef<HTMLDivElement>(null);
-  const pathname = useLocation().pathname;
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const panelRef = useRef<HTMLElement>(null);
-
-  useEffect(() => { setOpen(false);setProfileOpen(false); }, [pathname]);
-  useEffect(()=>{
-    if(!profileOpen)return;
-    const dismiss=(event:PointerEvent)=>{if(!profileRef.current?.contains(event.target as Node))setProfileOpen(false)};
-    const escape=(event:KeyboardEvent)=>{if(event.key==="Escape")setProfileOpen(false)};
-    document.addEventListener("pointerdown",dismiss);
-    document.addEventListener("keydown",escape);
-    return()=>{document.removeEventListener("pointerdown",dismiss);document.removeEventListener("keydown",escape)};
-  },[profileOpen]);
-
-  useEffect(() => {
-    if (!open) return;
-    const priorOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    closeRef.current?.focus();
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") { setOpen(false); return; }
-      if (event.key !== "Tab" || !panelRef.current) return;
-      const focusable = Array.from(panelRef.current.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled])'
-      ));
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.body.style.overflow = priorOverflow;
-      document.removeEventListener("keydown", onKeyDown);
-      triggerRef.current?.focus();
-    };
-  }, [open]);
-
-  return (
-    <header className="af-public-header sticky top-0 z-50 border-b bg-white">
-      <div className="af-site-frame flex h-[64px] items-center gap-5 px-4 sm:h-[78px] sm:px-6">
-        <Link to="/" className="shrink-0" aria-label="AssetFlow 360 home">
-          <span className="inline-flex h-[58px] w-[188px] max-w-[45vw] items-center justify-start overflow-visible sm:h-[72px] sm:w-[225px]">
-            <PlatformLogo variant="lockup" className="h-full w-full" imageClassName="object-contain object-left p-1" />
-          </span>
-        </Link>
-        <nav aria-label="Main navigation" className="ml-auto hidden items-center gap-8 text-sm font-semibold text-[#283842] lg:flex">
-          {nav.map(n => <Link key={n.to} to={n.to}
-            activeProps={{ className: "text-[#b96334]" }}
-            className="transition-colors hover:text-[#b96334]">{n.label}</Link>)}
-        </nav>
-        <div ref={profileRef} className="relative ml-auto hidden lg:ml-4 lg:block">
-          <button type="button" aria-label="Account options" aria-expanded={profileOpen} aria-haspopup="menu"
-            aria-controls="af-public-account-options" onClick={()=>setProfileOpen(o=>!o)}
-            className="inline-flex h-11 items-center gap-1 rounded-lg border border-[#e6dfda] bg-white px-3 text-[#3A3EC2] transition-colors hover:border-[#a7a9e3] hover:bg-[#f7f7ff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4E51DB]">
-            <UserRound className="h-5 w-5" aria-hidden="true"/><ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-          {profileOpen&&<div id="af-public-account-options" role="menu" aria-label="Account options"
-            className="absolute right-0 top-[calc(100%+9px)] z-[60] w-56 rounded-xl border border-[#e7e0d9] bg-white p-2 shadow-[0_12px_34px_rgba(31,36,75,.14)]">
-            <Link role="menuitem" to="/login" onClick={()=>setProfileOpen(false)} className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold text-[#232a62] hover:bg-[#f2f2ff]"><LogIn className="h-4 w-4"/>Sign in</Link>
-            <Link role="menuitem" to="/register" onClick={()=>setProfileOpen(false)} className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold text-[#232a62] hover:bg-[#f2f2ff]"><UserPlus className="h-4 w-4"/>Create a free account</Link>
-          </div>}
-        </div>
-        <button ref={triggerRef} type="button" aria-label="Open navigation menu"
-          aria-controls="assetflow-mobile-drawer" aria-expanded={open}
-          onClick={() => setOpen(true)}
-          className="ml-auto inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-[#e2d7cc] text-[#27323a] lg:hidden">
-          <Menu className="h-5 w-5" aria-hidden="true" />
-        </button>
-      </div>
-      {/* Fixed overlay: opening the menu never changes the header or hero height. */}
-      <div className={`fixed inset-0 z-[100] lg:hidden ${open ? "pointer-events-auto" : "pointer-events-none"}`}
-        aria-hidden={!open}>
-        <button type="button" aria-label="Close navigation menu"
-          tabIndex={open ? 0 : -1}
-          onClick={() => setOpen(false)}
-          className={`absolute inset-0 h-full w-full bg-[#17242d]/55 transition-opacity duration-300 motion-reduce:transition-none ${open ? "opacity-100" : "opacity-0"}`} />
-        <aside id="assetflow-mobile-drawer" ref={panelRef} role="dialog"
-          aria-modal={open} aria-label="Mobile navigation"
-          inert={!open}
-          className={`absolute inset-y-0 right-0 flex h-full w-[78vw] max-w-[360px] flex-col overflow-y-auto bg-[#fffaf6] shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none ${open ? "translate-x-0" : "translate-x-full"}`}>
-          <div className="flex items-center justify-between gap-3 border-b border-[#eaded2] px-5 py-5">
-            <span className="inline-flex h-11 items-center gap-2 overflow-visible">
-              <PlatformLogo variant="mark" className="h-10 w-10 shrink-0" />
-              <span className="whitespace-nowrap text-sm font-bold text-[#283278]">AssetFlow <span className="text-[#ba6c37]">360</span></span>
-            </span>
-            <button ref={closeRef} type="button" aria-label="Close menu"
-              onClick={() => setOpen(false)}
-              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-[#29343a] hover:bg-[#f3e8df]">
-              <X className="h-5 w-5" aria-hidden="true" />
-            </button>
-          </div>
-          <nav aria-label="Mobile navigation" className="flex flex-1 flex-col gap-1 p-5">
-            {nav.map(n => <Link key={n.to} to={n.to} onClick={() => setOpen(false)}
-              activeProps={{ className: "bg-[#fae8da] text-[#a3532c]" }}
-              className="rounded-lg px-4 py-3.5 text-base font-semibold text-[#2b3940] transition-colors hover:bg-[#f5e8dc]">
-              {n.label}
-            </Link>)}
-            <div className="mt-auto border-t border-[#eaded2] pt-4" />
-            <p className="px-4 pb-1 text-xs font-semibold uppercase tracking-wider text-[#64708b]">Account</p>
-            <Link to="/login" onClick={() => setOpen(false)}
-              className="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-semibold text-[#232a62] hover:bg-[#f5e8dc]"><LogIn className="h-4 w-4"/>Sign in</Link>
-            <Link to="/register" onClick={() => setOpen(false)}
-              className="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-semibold text-[#232a62] hover:bg-[#f5e8dc]"><UserPlus className="h-4 w-4"/>Create a free account</Link>
-          </nav>
-        </aside>
-      </div>
-    </header>
-  );
+export function PublicHeader(){
+ const [open,setOpen]=useState(false),[profile,setProfile]=useState(false);
+ const profileRef=useRef<HTMLDivElement>(null),accountButton=useRef<HTMLButtonElement>(null),menuButton=useRef<HTMLButtonElement>(null),closeButton=useRef<HTMLButtonElement>(null),drawerRef=useRef<HTMLElement>(null);
+ const pathname=useLocation().pathname;
+ useEffect(()=>{setOpen(false);setProfile(false)},[pathname]);
+ useEffect(()=>{
+  if(!profile)return;
+  const outside=(ev:PointerEvent)=>{if(!profileRef.current?.contains(ev.target as Node))setProfile(false)};
+  const escape=(ev:KeyboardEvent)=>{if(ev.key==="Escape"){setProfile(false);accountButton.current?.focus()}};
+  document.addEventListener("pointerdown",outside);document.addEventListener("keydown",escape);
+  return()=>{document.removeEventListener("pointerdown",outside);document.removeEventListener("keydown",escape)};
+ },[profile]);
+ useEffect(()=>{
+  if(!open)return;const prev=document.body.style.overflow;document.body.style.overflow="hidden";closeButton.current?.focus();
+  const key=(ev:KeyboardEvent)=>{if(ev.key==="Escape")setOpen(false);if(ev.key==="Tab"){const f=Array.from(drawerRef.current?.querySelectorAll<HTMLElement>('a[href],button:not([disabled])')||[]);if(!f.length)return;if(ev.shiftKey&&document.activeElement===f[0]){ev.preventDefault();f.at(-1)?.focus()}else if(!ev.shiftKey&&document.activeElement===f.at(-1)){ev.preventDefault();f[0].focus()}}};
+  const resize=()=>{if(innerWidth>=1024)setOpen(false)};
+  document.addEventListener("keydown",key);window.addEventListener("resize",resize);
+  return()=>{document.body.style.overflow=prev;document.removeEventListener("keydown",key);window.removeEventListener("resize",resize);menuButton.current?.focus()};
+ },[open]);
+ const links=nav.map(({to,label})=><Link key={to} to={to} onClick={()=>setOpen(false)} aria-current={pathname===to?"page":undefined}>{label}</Link>);
+ return <header className="af-public-header sticky top-0 z-50 border-b bg-white">
+  <div className="af-site-frame af-nav-row">
+   <Link to="/" className="af-nav-brand" aria-label="AssetFlow360 home"><PlatformLogo variant="mark" className="af-nav-symbol"/><span className="af-nav-wordmark" aria-hidden="true">AssetFlow<span>360</span></span></Link>
+   <nav className="af-nav-links" aria-label="Main navigation">{links}</nav>
+   <div className="af-account-wrap" ref={profileRef}>
+    <button type="button" ref={accountButton} className="af-account-button" aria-label="Account options" aria-expanded={profile} aria-controls="af-public-account-options" onClick={()=>{setOpen(false);setProfile(v=>!v)}}><UserRound className="h-5 w-5" aria-hidden="true"/></button>
+    {profile&&<div className="af-account-menu" id="af-public-account-options" role="group" aria-label="Account options"><Link to="/login" onClick={()=>setProfile(false)}><LogIn className="h-5 w-5" aria-hidden="true"/>Sign in</Link><Link to="/register" onClick={()=>setProfile(false)}><UserPlus className="h-5 w-5" aria-hidden="true"/>Create a free account</Link></div>}
+   </div>
+   <button type="button" ref={menuButton} className="af-nav-menu-button" aria-label="Open navigation menu" aria-expanded={open} aria-controls="assetflow-mobile-drawer" onClick={()=>{setProfile(false);setOpen(true)}}><Menu className="h-5 w-5" aria-hidden="true"/></button>
+  </div>
+  {open&&<div className="af-v4-mobile-overlay"><button type="button" className="af-v4-drawer-backdrop" aria-label="Close navigation menu" onClick={()=>setOpen(false)} tabIndex={-1}/>
+    <aside className="af-v4-drawer" ref={drawerRef} id="assetflow-mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+     <div className="af-v4-drawer-head"><span className="af-nav-wordmark">AssetFlow<span>360</span></span><button type="button" className="af-nav-menu-button" ref={closeButton} aria-label="Close menu" onClick={()=>setOpen(false)}><X className="h-5 w-5" aria-hidden="true"/></button></div>
+     <nav className="af-v4-mobile-links" aria-label="Mobile navigation">{links}</nav>
+    </aside>
+   </div>}
+ </header>;
 }
 
 const socialIcons={
@@ -228,4 +142,4 @@ export function PublicFooter(){
    </div>
  </footer>;
 }
-export function PublicShell({children}:{children:React.ReactNode}){return <div className="af-public-site af-illustrated-pages min-h-screen"><style>{`@keyframes af-appear{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}@keyframes af-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}@keyframes af-pulse{0%,100%{opacity:.5}50%{opacity:1}}.af-enter{animation:af-appear .7s both}.af-enter-late{animation:af-appear .85s .2s both}.af-float{animation:af-float 7s ease-in-out infinite}.af-softpulse{animation:af-pulse 5s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.af-enter,.af-enter-late,.af-float,.af-softpulse{animation:none!important}}`}</style><PublicHeader/><div className="af-site-frame min-w-0 bg-white">{children}</div><PublicFooter/><FloatingSocialProfiles/><FloatingWhatsApp/></div>}
+export function PublicShell({children}:{children:React.ReactNode}){return <div className="af-public-site af-public-v4 min-h-screen"><style>{`@keyframes af-appear{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}@keyframes af-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}@keyframes af-pulse{0%,100%{opacity:.5}50%{opacity:1}}.af-enter{animation:af-appear .7s both}.af-enter-late{animation:af-appear .85s .2s both}.af-float{animation:af-float 7s ease-in-out infinite}.af-softpulse{animation:af-pulse 5s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.af-enter,.af-enter-late,.af-float,.af-softpulse{animation:none!important}}`}</style><PublicHeader/><div className="af-site-frame min-w-0 bg-white">{children}</div><PublicFooter/><FloatingSocialProfiles/><FloatingWhatsApp/></div>}

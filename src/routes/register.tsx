@@ -116,7 +116,7 @@ function RegisterPage() {
   };
 
   return (
-    <div className="platform-brand af-auth-stage af-auth-split px-0 py-0 lg:px-5 lg:py-8">
+    <div className="platform-brand af-auth-stage af-auth-split af-auth-redesign">
 
 
 
@@ -153,7 +153,7 @@ function RegisterPage() {
                 <Input
                   id="organization"
                   required
-                  autoFocus
+
                   value={form.organization_name}
                   onChange={(e) => setForm({ ...form, organization_name: e.target.value })}
                   placeholder="Company name"

@@ -177,51 +177,41 @@ function LoginPage() {
     setTakeoverOpen(false);setExistingDevices([]);
   };
   return (
-    <div className="platform-brand af-auth-stage af-auth-split px-0 py-0 lg:px-5 lg:py-8">
+    <div className="platform-brand af-auth-stage af-auth-split af-auth-redesign af-auth-login">
 
 
       {takeoverOpen&&<div role="dialog" aria-modal="true" aria-label="Existing sign-in" className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"><div className="w-full max-w-md rounded-2xl bg-card p-7 shadow-xl"><h2 className="text-xl font-bold">Account already signed in</h2><p className="mt-3 text-sm text-muted-foreground">Your account is active on another device. Continue here and sign out the other device?</p><div className="my-4 rounded-xl border p-3 text-sm">{existingDevices.slice(0,3).map(item=><p key={item.session_id} className="truncate">{item.device || "Another browser"}</p>)}</div><p className="text-xs text-muted-foreground">The existing device will be notified when it next checks its session.</p><div className="mt-5 flex justify-end gap-2"><Button variant="outline" onClick={cancelTakeover} disabled={submitting}>Keep other device</Button><Button onClick={replaceSession} disabled={submitting}>Sign out other device</Button></div></div></div>}
       <AuthVisualPanel/>
       <main className="af-auth-form-side relative z-10 mx-auto flex min-h-[100dvh] w-full max-w-[465px] flex-col justify-center">
         <div className="af-auth-card border bg-white px-5 py-6 sm:px-8 sm:py-8">
-          <div className="mb-6 flex items-center justify-between gap-2 border-b border-slate-100 pb-5">
-            <span className="flex min-w-0 items-center gap-2">
-             <PlatformLogo variant="mark" className="h-11 w-12 shrink-0"/>
-             <span><span className="block text-[15px] font-bold tracking-tight text-[#172554]">AssetFlow360</span>
-             <span className="block text-[11px] text-slate-500">Secure workspace access</span></span>
-           </span>
-            <Link to="/" className="af-auth-link-home inline-flex items-center gap-1 rounded-md px-2 py-2 text-xs font-medium text-[#4d5881] hover:bg-[#f7f5f3]"><ArrowLeft className="h-3.5 w-3.5"/> Home</Link>
-          </div>
-          <div className="mb-6 text-left">
-            <h1 className="text-2xl font-bold tracking-tight text-[#18275f]">Welcome back</h1>
-
-          </div>
-
-          <form onSubmit={onSubmit} className="space-y-4">
+          <header className="af-auth-brand-row"><div className="af-auth-brand-lockup"><PlatformLogo variant="mark" className="af-auth-symbol"/><span className="af-auth-wordmark" aria-hidden="true">AssetFlow<span>360</span></span></div><Link to="/" className="af-auth-link-home"><ArrowLeft className="h-4 w-4"/>Home</Link></header>
+   <div className="af-auth-login-title"><h1>Welcome back</h1><p className="af-auth-lead">Sign in to your AssetFlow360 workspace.</p></div>
+   <form onSubmit={onSubmit} className="af-auth-login-form">
             <div className="space-y-2">
               <Label htmlFor="email">Email address</Label>
-              <Input
+              <div className="af-auth-field af-auth-email-field"><Input
                 id="email"
                 type="email"
                 autoComplete="email"
                 required
-                autoFocus
+
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@company.com"
                 className="h-12 rounded-lg bg-white"
-              />
+              /></div>
             </div>
 
             <div className="space-y-2">
               <Label htmlFor="password">Password</Label>
-              <div className="relative">
+              <div className="af-auth-field af-auth-password-field">
                 <Input
                   id="password"
                   type={showPwd ? "text" : "password"}
                   autoComplete="current-password"
                   required
                   value={password}
+                  placeholder="Enter your password"
                   onChange={(e) => setPassword(e.target.value)}
                   className="h-12 rounded-lg bg-white pr-11"
                 />
@@ -237,7 +227,7 @@ function LoginPage() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="af-auth-options">
               <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-slate-600">
                 <input type="checkbox" checked={rememberEmail} onChange={event=>setRememberEmail(event.target.checked)} className="h-4 w-4 accent-[#3A3EC2]" />
                 Remember my email
@@ -268,13 +258,10 @@ function LoginPage() {
           </>}
 
 
-          <div className="mt-6 space-y-3 border-t pt-5 text-center">
-
-            <Link to="/register" className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-[#CB7B30] text-sm font-bold text-[#B56B25] hover:bg-[#fff5e9]">Create an account</Link>
-          </div>
+          <div className="af-auth-register-row">New to AssetFlow360? <Link to="/register">Create an account</Link></div><p className="af-auth-security">Secure access · AssetFlow360</p>
         </div>
 
-        <p className="mt-5 text-center text-xs text-[#777e93]">© {new Date().getFullYear()} AssetFlow360. All rights reserved.</p>
+
       </main>
     </div>
   );

@@ -1,40 +1,339 @@
-import {publicHead} from "@/lib/public-seo";
-import {createFileRoute,Link} from "@tanstack/react-router";
-import {PublicShell} from "@/components/public-site-shell";
-import {HomeHeroCarousel} from "@/components/home-hero-carousel";
-import {getPublicStats} from "@/lib/platform-public-stats.functions";
-import {HomeScrollMotion,HomeLiveStats} from "@/components/home-public-effects";
-import {PublicPartners} from "@/components/public-partners";
-import {ArrowRight,ScanLine,MapPinned,ClipboardCheck,FileSpreadsheet,Route as RouteIcon,Package,ShieldCheck,Building2,FileBarChart2,CheckCircle2,MoveRight,Layers3,CalendarCheck2,ArrowUpRight} from "lucide-react";
+import * as jsxRuntimeExports from "react/jsx-runtime";
+import { publicHead } from "@/lib/public-seo";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { PublicShell } from "@/components/public-site-shell";
+import { HomeHeroCarousel } from "@/components/home-hero-carousel";
+import { getPublicStats } from "@/lib/platform-public-stats.functions";
+import { HomeLiveStats } from "@/components/home-public-effects";
+import { PublicPartners } from "@/components/public-partners";
+import {
+  Layers,
+  CalendarCheck2,
+  FileChartColumn,
+  ShieldCheck,
+  Package,
+  MapPinned,
+  ClipboardCheck,
+  FileSpreadsheet,
+} from "lucide-react";
 
-export const Route=createFileRoute("/")({component:Home,loader:async()=>({initialStats:await getPublicStats().catch(()=>[])}),head:()=>publicHead("/","Fixed Asset Management Software | AssetFlow360","AssetFlow360 is fixed asset management software for organisations worldwide. Register, tag, track, inspect, verify and depreciate assets, with location-based reporting and audit-ready records.")});
-const capabilities=[
- {icon:ScanLine,index:"01",title:"Register with confidence",desc:"Create a consistent asset record, assign tags and keep the information that matters in one place."},
- {icon:MapPinned,index:"02",title:"See every location",desc:"Understand where equipment is held, which branch owns it and who is responsible."},
- {icon:ShieldCheck,index:"03",title:"Verification with evidence",desc:"Review inspections, record exceptions and know which assets are due for their next check."},
- {icon:FileBarChart2,index:"04",title:"Reports with purpose",desc:"Get clear, exportable reports, useful depreciation information and actionable summaries."},
-];
-const steps=[{icon:Package,name:"Register",info:"Bring assets and their important details into one reliable record."},{icon:MapPinned,name:"Locate",info:"Organise by site, branch and responsible person."},{icon:ClipboardCheck,name:"Verify",info:"Record inspection history and exceptions."},{icon:FileSpreadsheet,name:"Report",info:"Make decisions using reliable asset information."}];
+export const Route = createFileRoute("/")({
+  component: Home,
+  loader: async () => ({ initialStats: await getPublicStats().catch(() => []) }),
+  head: () =>
+    publicHead(
+      "/",
+      "Fixed Asset Management Software | AssetFlow360",
+      "AssetFlow360 is fixed asset management software for organisations worldwide. Register, tag, track, inspect, verify and depreciate assets, with location-based reporting and audit-ready records.",
+    ),
+});
 
-function Home(){const {initialStats}=Route.useLoaderData();return <PublicShell><main className="assetflow-homepage mx-auto min-w-0 w-full overflow-hidden border-x bg-white text-[#19264c]"><HomeScrollMotion/>
- <HomeHeroCarousel initialStats={initialStats}/>
- <section aria-label="Platform by the numbers" className="relative z-10 border-b border-[#e8e1d8] bg-white px-4 py-5 sm:px-8 sm:py-7">
-  <div className="mx-auto af-content-fluid"><h2 className="mb-3 text-sm font-bold text-[#18275f] sm:mb-5 sm:text-lg">Platform stats</h2><HomeLiveStats initialStats={initialStats}/></div>
- </section>
- <section className="af-home-illustrated bg-white px-5 py-16 sm:px-8 sm:py-24" aria-labelledby="why-af-title"><div className="mx-auto af-content-fluid">
-  <div data-home-reveal className="mb-11 flex flex-col justify-between gap-6 lg:flex-row lg:items-end"><div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[.2em] text-[#c16b39]">Why AssetFlow360</p><h2 id="why-af-title" className="mt-4 text-3xl font-bold tracking-[-.035em] text-[#123348] sm:text-5xl">Everything connected.<br/><span className="text-[#c46c3b]">Nothing left to guess.</span></h2></div><p className="max-w-md text-sm leading-7 text-[#546b7b] sm:text-base">Fixed assets move through departments, branches and different teams. Keep the full story connected—without digging through spreadsheets.</p></div>
-  <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">{capabilities.map(({icon:Icon,index,title,desc})=><article data-home-reveal key={title} className="group rounded-2xl border border-[#dee4e7] bg-white p-6 shadow-[0_12px_28px_rgba(19,51,72,.05)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_36px_rgba(19,51,72,.12)]"><div className="flex items-start justify-between"><span className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#e8f0f5] text-[#1d5678]"><Icon className="h-7 w-7" aria-hidden="true"/></span><span className="text-sm font-bold text-[#ca7548]">{index}</span></div><h3 className="mt-8 text-lg font-bold text-[#15364b]">{title}</h3><p className="mt-3 text-sm leading-7 text-[#60717c]">{desc}</p></article>)}</div>
-  <Link to="/features" className="mt-10 inline-flex items-center gap-2 font-bold text-[#b96031] hover:text-[#924821]">Explore all features <ArrowUpRight className="h-5 w-5"/></Link>
- </div></section>
- <section className="overflow-hidden bg-[#4E51DB] px-5 py-16 text-white sm:px-8 sm:py-24" aria-labelledby="workflow-title"><div className="mx-auto af-content-fluid">
-  <div data-home-reveal className="mb-12 grid gap-5 lg:grid-cols-[1.1fr_.9fr] lg:items-end"><div><p className="text-xs font-bold uppercase tracking-[.2em] text-[#ffb082]">One connected process</p><h2 id="workflow-title" className="mt-4 text-3xl font-bold tracking-[-.035em] sm:text-5xl">From the first record<br/><span className="text-[#ffad78]">to the final report.</span></h2></div><p className="max-w-md text-base leading-8 text-[#d0e0e9]">A consistent workflow for everything your organisation owns. Designed for everyday teams and enterprise operations alike.</p></div>
-  <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">{steps.map(({icon:Icon,name,info},i)=><div data-home-reveal key={name} className="relative rounded-2xl border border-[#9294e8] bg-[#6164e0] p-6 transition-colors hover:bg-[#7073e8]"><div className="mb-9 flex items-center justify-between"><span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#f4e8df] text-[#b96031]"><Icon className="h-6 w-6"/></span><span className="text-xs font-bold tracking-[.12em] text-[#9dbbcc]">0{i+1}</span></div><h3 className="text-xl font-bold">{name}</h3><p className="mt-3 text-sm leading-7 text-[#c7dce7]">{info}</p>{i<3&&<MoveRight aria-hidden="true" className="absolute -right-3 top-1/2 z-10 hidden h-6 w-6 rounded-full bg-[#f58d50] p-1 text-[#16364b] lg:block"/>}</div>)}</div>
- </div></section>
- <section className="af-home-illustrated bg-[#fcf9f7] px-5 py-16 sm:px-8 sm:py-24" aria-labelledby="teams-title"><div className="mx-auto grid af-content-fluid items-center gap-10 lg:grid-cols-[1.03fr_.97fr] lg:gap-20">
-  <div data-home-reveal className="relative rounded-[28px] border border-[#bbd4df] bg-[#c8dde8] p-6 sm:p-9"><div className="mb-6 flex items-center gap-3 rounded-2xl bg-white p-4 shadow-sm"><div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#fff1e6] text-[#bc6533]"><Building2 className="h-7 w-7"/></div><div><p className="font-bold">Organisation overview</p><p className="text-xs text-[#648094]">From one office to many branches</p></div><CheckCircle2 className="ml-auto h-5 w-5 text-[#2b8a71]"/></div><div className="grid grid-cols-2 gap-3"><div className="rounded-2xl bg-[#4547bc] p-5 text-white"><Layers3 className="h-7 w-7 text-[#ffad80]"/><p className="mt-7 text-lg font-bold">Central records</p><p className="mt-2 text-xs text-[#d1e0e9]">One source of truth</p></div><div className="rounded-2xl bg-[#fff9f2] p-5 text-[#173b55]"><CalendarCheck2 className="h-7 w-7 text-[#c76a37]"/><p className="mt-7 text-lg font-bold">Clear timelines</p><p className="mt-2 text-xs text-[#667c88]">Stay ready for reviews</p></div></div></div>
-  <div data-home-reveal><p className="text-xs font-bold uppercase tracking-[.2em] text-[#b76132]">Built for real work</p><h2 id="teams-title" className="mt-4 text-3xl font-bold tracking-[-.035em] text-[#12364b] sm:text-5xl">The right picture.<br/><span className="text-[#b76032]">At every level.</span></h2><p className="mt-6 max-w-xl text-base leading-8 text-[#506c7d]">Keep administrators, asset custodians and leadership aligned. Support asset movement, verification, approvals and ongoing reporting without fragmented records.</p><Link to="/solutions" className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#c66936] px-6 text-sm font-bold text-white transition-transform hover:-translate-y-1 hover:bg-[#aa542a]">Explore solutions <ArrowRight className="h-4 w-4"/></Link></div>
- </div></section>
- <section className="bg-[#fbf7f3] px-5 py-14 sm:px-8 sm:py-20"><div data-home-reveal className="mx-auto flex af-content-fluid flex-col items-start justify-between gap-6 rounded-[28px] border border-[#dfd5c7] bg-white px-7 py-9 sm:px-11 sm:py-11 lg:flex-row lg:items-center"><div><p className="text-xs font-bold uppercase tracking-[.18em] text-[#be6737]">Flexible pricing</p><h2 className="mt-3 text-2xl font-bold text-[#17394d] sm:text-3xl">Start with your team. Grow on your terms.</h2><p className="mt-3 max-w-2xl text-sm leading-7 text-[#617784]">Find a subscription that works for the people and assets you manage.</p></div><Link to="/pricing" className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-xl border border-[#bd6638] px-6 font-bold text-[#a6572c] transition-colors hover:bg-[#fff1e5]">View pricing <ArrowRight className="h-4 w-4"/></Link></div></section>
- <section className="bg-[#C87831] px-5 py-16 text-white sm:px-8 sm:py-20"><div data-home-reveal className="mx-auto flex af-content-fluid flex-col items-start justify-between gap-8 lg:flex-row lg:items-center"><div><p className="text-xs font-bold uppercase tracking-[.2em] text-[#fff0e7]">Ready for a clearer way?</p><h2 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight sm:text-5xl">Make every asset count.</h2><p className="mt-4 max-w-xl text-base leading-7 text-[#fff4ed]">Put accurate asset records at the centre of your operations.</p></div><Link to="/register" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#293582] px-7 font-bold text-white transition-transform hover:-translate-y-1 hover:bg-[#0c293d]">Start your free trial <ArrowRight className="h-5 w-5"/></Link></div></section>
- <PublicPartners/>
- </main></PublicShell>}
+function Home() {
+  const { initialStats } = Route.useLoaderData();
+  return jsxRuntimeExports.jsx(PublicShell, {
+    children: jsxRuntimeExports.jsxs("main", {
+      className: "assetflow-homepage",
+      children: [
+        jsxRuntimeExports.jsx(HomeHeroCarousel, {}),
+        jsxRuntimeExports.jsx("section", {
+          "aria-label": "Platform statistics",
+          className: "af-v4-stats-zone",
+          children: jsxRuntimeExports.jsxs("div", {
+            className: "af-v4-stats",
+            children: [
+              jsxRuntimeExports.jsx("h2", {
+                className: "af-v4-stats-heading",
+                children: "AssetFlow360 in numbers",
+              }),
+              jsxRuntimeExports.jsx(HomeLiveStats, { initialStats: initialStats }),
+            ],
+          }),
+        }),
+        jsxRuntimeExports.jsx("section", {
+          className: "af-v4-section af-v4-section-soft af-v5-platform",
+          children: jsxRuntimeExports.jsxs("div", {
+            className: "af-v4-content",
+            children: [
+              jsxRuntimeExports.jsxs("div", {
+                className: "af-v4-center",
+                children: [
+                  jsxRuntimeExports.jsx("p", {
+                    className: "af-v4-section-label",
+                    children: "Our platform",
+                  }),
+                  jsxRuntimeExports.jsx("h2", {
+                    children: "A complete fixed asset management solution",
+                  }),
+                ],
+              }),
+              jsxRuntimeExports.jsxs("div", {
+                className: "af-v4-cards",
+                children: [
+                  jsxRuntimeExports.jsxs("article", {
+                    className: "af-v4-card",
+                    children: [
+                      jsxRuntimeExports.jsx("div", {
+                        className: "af-v4-card-icon",
+                        children: jsxRuntimeExports.jsx(Layers, { "aria-hidden": true }),
+                      }),
+                      jsxRuntimeExports.jsx("h3", { children: "Asset Tracking" }),
+                      jsxRuntimeExports.jsx("p", {
+                        children: "Register and track assets across all locations.",
+                      }),
+                    ],
+                  }),
+                  jsxRuntimeExports.jsxs("article", {
+                    className: "af-v4-card",
+                    children: [
+                      jsxRuntimeExports.jsx("div", {
+                        className: "af-v4-card-icon",
+                        children: jsxRuntimeExports.jsx(CalendarCheck2, { "aria-hidden": true }),
+                      }),
+                      jsxRuntimeExports.jsx("h3", { children: "Maintenance Management" }),
+                      jsxRuntimeExports.jsx("p", {
+                        children: "Plan, schedule and monitor maintenance.",
+                      }),
+                    ],
+                  }),
+                  jsxRuntimeExports.jsxs("article", {
+                    className: "af-v4-card",
+                    children: [
+                      jsxRuntimeExports.jsx("div", {
+                        className: "af-v4-card-icon",
+                        children: jsxRuntimeExports.jsx(FileChartColumn, { "aria-hidden": true }),
+                      }),
+                      jsxRuntimeExports.jsx("h3", { children: "Depreciation & Accounting" }),
+                      jsxRuntimeExports.jsx("p", {
+                        children: "Automate depreciation in line with accounting policies.",
+                      }),
+                    ],
+                  }),
+                  jsxRuntimeExports.jsxs("article", {
+                    className: "af-v4-card",
+                    children: [
+                      jsxRuntimeExports.jsx("div", {
+                        className: "af-v4-card-icon",
+                        children: jsxRuntimeExports.jsx(ShieldCheck, { "aria-hidden": true }),
+                      }),
+                      jsxRuntimeExports.jsx("h3", { children: "Compliance & Audit" }),
+                      jsxRuntimeExports.jsx("p", {
+                        children: "Stay audit-ready with verification trails and asset history.",
+                      }),
+                    ],
+                  }),
+                ],
+              }),
+              jsxRuntimeExports.jsx("div", {
+                className: "af-v4-more",
+                children: jsxRuntimeExports.jsx(Link, {
+                  to: "/features",
+                  children: "Explore all features →",
+                }),
+              }),
+            ],
+          }),
+        }),
+        jsxRuntimeExports.jsx("section", {
+          className: "af-v4-section ",
+          children: jsxRuntimeExports.jsxs("div", {
+            className: "af-v4-content",
+            children: [
+              jsxRuntimeExports.jsxs("div", {
+                className: "af-v4-center",
+                children: [
+                  jsxRuntimeExports.jsx("p", {
+                    className: "af-v4-section-label",
+                    children: "How it works",
+                  }),
+                  jsxRuntimeExports.jsx("h2", { children: "A simple asset lifecycle." }),
+                ],
+              }),
+              jsxRuntimeExports.jsxs("div", {
+                className: "af-v4-cards",
+                children: [
+                  jsxRuntimeExports.jsxs("article", {
+                    className: "af-v4-card",
+                    children: [
+                      jsxRuntimeExports.jsx("div", {
+                        className: "af-v4-card-icon",
+                        children: jsxRuntimeExports.jsx(Package, {
+                          className: "h-5 w-5",
+                          "aria-hidden": true,
+                        }),
+                      }),
+                      jsxRuntimeExports.jsx("h3", { children: "01 · Register" }),
+                      jsxRuntimeExports.jsx("p", { children: "Build your asset register." }),
+                    ],
+                  }),
+                  jsxRuntimeExports.jsxs("article", {
+                    className: "af-v4-card",
+                    children: [
+                      jsxRuntimeExports.jsx("div", {
+                        className: "af-v4-card-icon",
+                        children: jsxRuntimeExports.jsx(MapPinned, {
+                          className: "h-5 w-5",
+                          "aria-hidden": true,
+                        }),
+                      }),
+                      jsxRuntimeExports.jsx("h3", { children: "02 · Locate" }),
+                      jsxRuntimeExports.jsx("p", { children: "Assign assets to locations." }),
+                    ],
+                  }),
+                  jsxRuntimeExports.jsxs("article", {
+                    className: "af-v4-card",
+                    children: [
+                      jsxRuntimeExports.jsx("div", {
+                        className: "af-v4-card-icon",
+                        children: jsxRuntimeExports.jsx(ClipboardCheck, {
+                          className: "h-5 w-5",
+                          "aria-hidden": true,
+                        }),
+                      }),
+                      jsxRuntimeExports.jsx("h3", { children: "03 · Verify" }),
+                      jsxRuntimeExports.jsx("p", { children: "Record status and checks." }),
+                    ],
+                  }),
+                  jsxRuntimeExports.jsxs("article", {
+                    className: "af-v4-card",
+                    children: [
+                      jsxRuntimeExports.jsx("div", {
+                        className: "af-v4-card-icon",
+                        children: jsxRuntimeExports.jsx(FileSpreadsheet, {
+                          className: "h-5 w-5",
+                          "aria-hidden": true,
+                        }),
+                      }),
+                      jsxRuntimeExports.jsx("h3", { children: "04 · Report" }),
+                      jsxRuntimeExports.jsx("p", { children: "Turn records into decisions." }),
+                    ],
+                  }),
+                ],
+              }),
+            ],
+          }),
+        }),
+        jsxRuntimeExports.jsx("section", {
+          className: "af-v4-section af-v4-section-soft",
+          children: jsxRuntimeExports.jsx("div", {
+            className: "af-v4-content",
+            children: jsxRuntimeExports.jsxs("div", {
+              className: "af-v4-split",
+              children: [
+                jsxRuntimeExports.jsx("img", {
+                  src: "/hero/assetflow-auth-team-v1.webp",
+                  alt: "Two professionals collaborating on asset records",
+                  loading: "lazy",
+                  decoding: "async",
+                  width: 900,
+                  height: 750,
+                }),
+                jsxRuntimeExports.jsxs("div", {
+                  children: [
+                    jsxRuntimeExports.jsx("p", {
+                      className: "af-v4-section-label",
+                      children: "Built for real work",
+                    }),
+                    jsxRuntimeExports.jsx("h2", { children: "One platform. Every team." }),
+                    jsxRuntimeExports.jsx("p", {
+                      children: "Connect finance, operations and field teams across your organisation.",
+                    }),
+                    jsxRuntimeExports.jsxs("div", {
+                      className: "af-v4-actions",
+                      children: [
+                        jsxRuntimeExports.jsx(Link, {
+                          to: "/solutions",
+                          className: "af-v4-btn af-v4-btn-primary",
+                          children: "Explore solutions",
+                        }),
+                        jsxRuntimeExports.jsx(Link, {
+                          to: "/pricing",
+                          className: "af-v4-btn af-v4-btn-light",
+                          children: "View pricing",
+                        }),
+                      ],
+                    }),
+                  ],
+                }),
+              ],
+            }),
+          }),
+        }),
+        jsxRuntimeExports.jsx(PublicPartners, {}),
+        jsxRuntimeExports.jsx("section", {
+          className: "af-v4-section af-v4-section-dark",
+          children: jsxRuntimeExports.jsxs("div", {
+            className: "af-v4-cta",
+            children: [
+              jsxRuntimeExports.jsxs("div", {
+                children: [
+                  jsxRuntimeExports.jsx("h2", { children: "Make every asset count." }),
+                  jsxRuntimeExports.jsx("p", {
+                    children: "Start with the right plan for your organisation.",
+                  }),
+                ],
+              }),
+              jsxRuntimeExports.jsxs("div", {
+                className: "af-v4-actions",
+                children: [
+                  jsxRuntimeExports.jsx(Link, {
+                    to: "/register",
+                    className: "af-v4-btn af-v4-btn-primary",
+                    children: "Get started",
+                  }),
+                  jsxRuntimeExports.jsx(Link, {
+                    to: "/contact",
+                    className: "af-v4-btn af-v4-btn-outline",
+                    children: "Book a demo",
+                  }),
+                ],
+              }),
+            ],
+          }),
+        }),
+        jsxRuntimeExports.jsx("section", {
+          className: "af-v4-section ",
+          children: jsxRuntimeExports.jsxs("div", {
+            className: "af-v4-content",
+            children: [
+              jsxRuntimeExports.jsxs("div", {
+                className: "af-v4-center",
+                children: [
+                  jsxRuntimeExports.jsx("p", {
+                    className: "af-v4-section-label",
+                    children: "Resources",
+                  }),
+                  jsxRuntimeExports.jsx("h2", { children: "Asset management guides" }),
+                ],
+              }),
+              jsxRuntimeExports.jsxs("div", {
+                className: "af-v4-guide-links",
+                children: [
+                  jsxRuntimeExports.jsx("a", {
+                    href: "/best-asset-management-software",
+                    children: "Choosing asset software",
+                  }),
+                  jsxRuntimeExports.jsx("a", {
+                    href: "/asset-tracking-software",
+                    children: "Barcode and QR asset tracking",
+                  }),
+                  jsxRuntimeExports.jsx("a", {
+                    href: "/fixed-asset-register-software",
+                    children: "Fixed asset registers",
+                  }),
+                  jsxRuntimeExports.jsx("a", {
+                    href: "/asset-verification-software",
+                    children: "Physical verification and audits",
+                  }),
+                  jsxRuntimeExports.jsx("a", {
+                    href: "/fixed-asset-management-africa",
+                    children: "Asset management in Africa",
+                  }),
+                ],
+              }),
+            ],
+          }),
+        }),
+      ],
+    }),
+  });
+}

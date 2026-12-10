@@ -6,24 +6,8 @@ import { getPublicStats,type PublicHomepageStat } from "@/lib/platform-public-st
 
 const icons = {assets:Package,companies:Building2,locations:MapPinned,verifications:ShieldCheck} as const;
 
-function AnimatedNumber({value,visible,reduced}:{value:number;visible:boolean;reduced:boolean}){
-  const [current,setCurrent]=useState(value);
-  useEffect(()=>{
-    if (!visible || reduced) {setCurrent(value);return;}
-    let frame=0;
-    const start=performance.now();
-    const duration=950;
-    const update=(now:number)=>{
-      const progress=Math.min(1,(now-start)/duration);
-      const eased=1-Math.pow(1-progress,4);
-      setCurrent(Math.round(value*eased));
-      if(progress<1)frame=requestAnimationFrame(update);
-    };
-    setCurrent(0);
-    frame=requestAnimationFrame(update);
-    return ()=>cancelAnimationFrame(frame);
-  },[visible,value,reduced]);
-  return <span className="tabular-nums">{new Intl.NumberFormat("en-US").format(current)}</span>;
+function AnimatedNumber({value}:{value:number}){
+ return <span className="tabular-nums">{new Intl.NumberFormat("en-US").format(value)}</span>;
 }
 
 export function HomeLiveStats({initialStats}:{initialStats:PublicHomepageStat[]}){
@@ -56,7 +40,7 @@ export function HomeLiveStats({initialStats}:{initialStats:PublicHomepageStat[]}
             <span className="min-w-0 break-words text-[10px] font-medium leading-4 text-[#344372] sm:text-xs">{item.label}</span>
           </div>
           <p className="mt-2 break-words text-[clamp(1.25rem,2.2vw,1.85rem)] font-semibold leading-tight tracking-tight text-[#19285f]">
-            <AnimatedNumber value={item.value} visible={visible} reduced={reduced}/>
+            <AnimatedNumber value={item.value}/>
           </p>
         </div>;
       })}

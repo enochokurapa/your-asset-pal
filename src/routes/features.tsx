@@ -16,12 +16,12 @@ function Page(){
  const {data=[],isLoading,error}=useQuery({queryKey:["public-feature-catalog"],queryFn:()=>getter(),staleTime:60_000});
  return <PublicShell><main className="min-w-0 overflow-x-clip">
   <PublicPageHero page="features"/>
-  <section className="mx-auto w-full af-content-fluid overflow-hidden bg-[#f2f6f7] px-5 py-12 sm:px-8 sm:py-16">
+  <section className="af-v4-features mx-auto w-full overflow-hidden px-5 py-12 sm:px-8 sm:py-16">
    <div className="flex min-w-0 flex-wrap items-start justify-between gap-3">
     <div className="max-w-2xl">
      <p className="text-xs font-semibold uppercase tracking-[.16em] text-[#bd673a]">AssetFlow capabilities</p>
      <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[#193b4b] sm:text-3xl">Built for the complete asset lifecycle.</h2>
-     <p className="mt-3 text-sm leading-7 text-[#5b7280]">This catalogue reflects modules currently enabled on the platform. Access to a particular module depends on your organisation's subscription, permissions and optional integrations.</p>
+     <p className="mt-3 text-sm leading-7 text-[#5b7280]">Available modules depend on your subscription and permissions.</p>
     </div>
     <ShieldCheck className="mt-2 h-6 w-6 text-[#bd673a]" aria-hidden="true"/>
    </div>
@@ -40,7 +40,7 @@ function Page(){
   </section>
   <section className="mx-auto flex w-full af-content-fluid flex-col gap-4 overflow-hidden bg-[#e9eef2] px-5 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-8">
    <div><h2 className="text-xl font-semibold text-[#203e4d] sm:text-2xl">Choose the features your team needs.</h2>
-    <p className="mt-2 text-sm text-[#607582]">Compare plans, request a demonstration or get in touch about integrations.</p></div>
+    <p className="mt-2 text-sm text-[#607582]">Compare plans or request a demo.</p></div>
    <div className="flex flex-wrap gap-2">
     <Button asChild className="bg-[#c86d3d] text-white hover:bg-[#ad582b]"><Link to="/pricing">View plans <ArrowRight className="ml-2 h-4 w-4"/></Link></Button>
     <Button asChild variant="outline"><Link to="/contact">Contact us</Link></Button>

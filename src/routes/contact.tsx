@@ -38,12 +38,14 @@ function ContactPage(){
    finally{setBusy(false);}
  };
  const field="h-11 rounded-lg border-slate-300 bg-white text-base sm:text-sm";
- return <PublicShell><main className="af-content-fluid min-w-0 bg-[#f7f9fc] px-4 py-9 sm:px-8 sm:py-14">
+ return <PublicShell><main>
+  <section className="af-v4-hero af-v4-hero-compact"><img className="af-v4-hero-photo" src="/hero/assetflow-auth-team-v1.webp" srcSet="/hero/assetflow-auth-team-mobile-v1.webp 900w, /hero/assetflow-auth-team-v1.webp 1600w" sizes="(max-width:767px) 100vw, 68vw" alt="" loading="eager" fetchPriority="high" decoding="async" width={1600} height={1060}/><div className="af-v4-hero-inner"><div className="af-v4-hero-copy"><p className="af-v4-kicker">Contact AssetFlow360</p><h1>Talk to our <span>team.</span></h1><p>Request a demo, pricing or support.</p></div></div></section>
+  <div className="af-v4-contact-content af-content-fluid min-w-0">
   <div className="mx-auto grid max-w-[1250px] gap-9 lg:grid-cols-[.88fr_1.12fr] lg:gap-14">
     <section className="min-w-0 pt-2 lg:pt-8">
      <p className="text-xs font-semibold uppercase tracking-[.14em] text-[#c16f35]">Contact AssetFlow360</p>
-     <h1 className="mt-3 max-w-lg text-3xl font-bold tracking-tight text-[#142652] sm:text-4xl">The right solution for your business.</h1>
-     <p className="mt-4 max-w-lg text-sm leading-7 text-slate-600 sm:text-base">From a few assets to thousands across locations. Tell us what you need, and our team will help you find the right fit.</p>
+     <h2 className="mt-3 max-w-lg text-2xl font-bold tracking-tight text-[#142652] sm:text-3xl">How we can help</h2>
+     <p className="mt-4 max-w-lg text-sm leading-7 text-slate-600 sm:text-base">Tell us what you need. We will help you find the right fit.</p>
      <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
       <div className="flex gap-3 rounded-xl border border-slate-200 bg-white p-4"><Boxes className="mt-0.5 h-5 w-5 shrink-0 text-indigo-700"/><div><h2 className="text-sm font-semibold text-slate-900">Small businesses</h2><p className="mt-1 text-xs leading-5 text-slate-600">Simple, focused asset management for smaller teams.</p></div></div>
       <div className="flex gap-3 rounded-xl border border-slate-200 bg-white p-4"><Building2 className="mt-0.5 h-5 w-5 shrink-0 text-indigo-700"/><div><h2 className="text-sm font-semibold text-slate-900">Enterprise & custom</h2><p className="mt-1 text-xs leading-5 text-slate-600">Multi-location operations, tailored modules and integrations.</p></div></div>
@@ -121,5 +123,5 @@ function ContactPage(){
     </section>
   </div>
   <div className="mx-auto mt-8 max-w-[1250px] text-xs text-slate-500">Explore <Link to="/features" className="font-semibold text-indigo-700 underline">Features</Link> and <Link to="/pricing" className="font-semibold text-indigo-700 underline">Pricing</Link>.</div>
- </main></PublicShell>
+ </div></main></PublicShell>
 }

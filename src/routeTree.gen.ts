@@ -10,31 +10,197 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WelcomeRouteImport } from './routes/welcome'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as SolutionsRouteImport } from './routes/solutions'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as PlatformWorkspaceRouteImport } from './routes/platform-workspace'
+import { Route as MfaRouteImport } from './routes/mfa'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as IndustriesRouteImport } from './routes/industries'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as FixedAssetRegisterSoftwareRouteImport } from './routes/fixed-asset-register-software'
+import { Route as FixedAssetManagementAfricaRouteImport } from './routes/fixed-asset-management-africa'
+import { Route as FeaturesRouteImport } from './routes/features'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ConfirmLoginEmailRouteImport } from './routes/confirm-login-email'
+import { Route as ConfirmRouteImport } from './routes/confirm'
+import { Route as BestAssetManagementSoftwareRouteImport } from './routes/best-asset-management-software'
+import { Route as AssetVerificationSoftwareRouteImport } from './routes/asset-verification-software'
+import { Route as AssetTrackingSoftwareRouteImport } from './routes/asset-tracking-software'
+import { Route as ApiDocsRouteImport } from './routes/api-docs'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthConfirmRouteImport } from './routes/auth.confirm'
+import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as AppVerificationRouteImport } from './routes/_app.verification'
 import { Route as AppUsersRouteImport } from './routes/_app.users'
+import { Route as AppSupportRequestsRouteImport } from './routes/_app.support-requests'
 import { Route as AppSettingsRouteImport } from './routes/_app.settings'
+import { Route as AppSaasAdminRouteImport } from './routes/_app.saas-admin'
 import { Route as AppReportsRouteImport } from './routes/_app.reports'
 import { Route as AppProfileRouteImport } from './routes/_app.profile'
 import { Route as AppLocationsRouteImport } from './routes/_app.locations'
+import { Route as AppLiveTrackingRouteImport } from './routes/_app.live-tracking'
+import { Route as AppIntegrationsRouteImport } from './routes/_app.integrations'
 import { Route as AppGatePassRouteImport } from './routes/_app.gate-pass'
+import { Route as AppDomainsRouteImport } from './routes/_app.domains'
+import { Route as AppDiagnosticsRouteImport } from './routes/_app.diagnostics'
 import { Route as AppDepreciationRouteImport } from './routes/_app.depreciation'
 import { Route as AppDashboardRouteImport } from './routes/_app.dashboard'
 import { Route as AppCategoriesRouteImport } from './routes/_app.categories'
+import { Route as AppBuildersRouteImport } from './routes/_app.builders'
 import { Route as AppBranchesRouteImport } from './routes/_app.branches'
+import { Route as AppBillingRouteImport } from './routes/_app.billing'
 import { Route as AppAuditRouteImport } from './routes/_app.audit'
 import { Route as AppAssetsRouteImport } from './routes/_app.assets'
+import { Route as AppAnalyticsRouteImport } from './routes/_app.analytics'
+import { Route as AppSaasAdminIndexRouteImport } from './routes/_app.saas-admin.index'
+import { Route as AppSaasAdminUsersRouteImport } from './routes/_app.saas-admin.users'
+import { Route as AppSaasAdminUserActivityRouteImport } from './routes/_app.saas-admin.user-activity'
+import { Route as AppSaasAdminTrafficRouteImport } from './routes/_app.saas-admin.traffic'
+import { Route as AppSaasAdminSupportRecordsRouteImport } from './routes/_app.saas-admin.support-records'
+import { Route as AppSaasAdminSupportAccessRouteImport } from './routes/_app.saas-admin.support-access'
+import { Route as AppSaasAdminStatisticsRouteImport } from './routes/_app.saas-admin.statistics'
+import { Route as AppSaasAdminSocialLinksRouteImport } from './routes/_app.saas-admin.social-links'
+import { Route as AppSaasAdminSettingsRouteImport } from './routes/_app.saas-admin.settings'
+import { Route as AppSaasAdminPolicyRouteImport } from './routes/_app.saas-admin.policy'
+import { Route as AppSaasAdminPaymentGatewaysRouteImport } from './routes/_app.saas-admin.payment-gateways'
+import { Route as AppSaasAdminPartnersRouteImport } from './routes/_app.saas-admin.partners'
+import { Route as AppSaasAdminOrganizationsRouteImport } from './routes/_app.saas-admin.organizations'
+import { Route as AppSaasAdminModulesRouteImport } from './routes/_app.saas-admin.modules'
+import { Route as AppSaasAdminLinksRouteImport } from './routes/_app.saas-admin.links'
+import { Route as AppSaasAdminHeroImagesRouteImport } from './routes/_app.saas-admin.hero-images'
+import { Route as AppSaasAdminEmailReportsRouteImport } from './routes/_app.saas-admin.email-reports'
+import { Route as AppSaasAdminEmailRouteImport } from './routes/_app.saas-admin.email'
+import { Route as AppSaasAdminContactRouteImport } from './routes/_app.saas-admin.contact'
+import { Route as AppSaasAdminCommunicationsRouteImport } from './routes/_app.saas-admin.communications'
+import { Route as AppSaasAdminBusinessDashboardRouteImport } from './routes/_app.saas-admin.business-dashboard'
+import { Route as AppSaasAdminBrandingRouteImport } from './routes/_app.saas-admin.branding'
+import { Route as AppSaasAdminBackupsRouteImport } from './routes/_app.saas-admin.backups'
+import { Route as AppSaasAdminAnalyticsRouteImport } from './routes/_app.saas-admin.analytics'
+import { Route as AppSaasAdminAdministratorsRouteImport } from './routes/_app.saas-admin.administrators'
 
 const WelcomeRoute = WelcomeRouteImport.update({
   id: '/welcome',
   path: '/welcome',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolutionsRoute = SolutionsRouteImport.update({
+  id: '/solutions',
+  path: '/solutions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformWorkspaceRoute = PlatformWorkspaceRouteImport.update({
+  id: '/platform-workspace',
+  path: '/platform-workspace',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MfaRoute = MfaRouteImport.update({
+  id: '/mfa',
+  path: '/mfa',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndustriesRoute = IndustriesRouteImport.update({
+  id: '/industries',
+  path: '/industries',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FixedAssetRegisterSoftwareRoute =
+  FixedAssetRegisterSoftwareRouteImport.update({
+    id: '/fixed-asset-register-software',
+    path: '/fixed-asset-register-software',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const FixedAssetManagementAfricaRoute =
+  FixedAssetManagementAfricaRouteImport.update({
+    id: '/fixed-asset-management-africa',
+    path: '/fixed-asset-management-africa',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const FeaturesRoute = FeaturesRouteImport.update({
+  id: '/features',
+  path: '/features',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfirmLoginEmailRoute = ConfirmLoginEmailRouteImport.update({
+  id: '/confirm-login-email',
+  path: '/confirm-login-email',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfirmRoute = ConfirmRouteImport.update({
+  id: '/confirm',
+  path: '/confirm',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BestAssetManagementSoftwareRoute =
+  BestAssetManagementSoftwareRouteImport.update({
+    id: '/best-asset-management-software',
+    path: '/best-asset-management-software',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AssetVerificationSoftwareRoute =
+  AssetVerificationSoftwareRouteImport.update({
+    id: '/asset-verification-software',
+    path: '/asset-verification-software',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AssetTrackingSoftwareRoute = AssetTrackingSoftwareRouteImport.update({
+  id: '/asset-tracking-software',
+  path: '/asset-tracking-software',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiDocsRoute = ApiDocsRouteImport.update({
+  id: '/api-docs',
+  path: '/api-docs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppRoute = AppRouteImport.update({
@@ -44,6 +210,16 @@ const AppRoute = AppRouteImport.update({
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthConfirmRoute = AuthConfirmRouteImport.update({
+  id: '/auth/confirm',
+  path: '/auth/confirm',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthCallbackRoute = AuthCallbackRouteImport.update({
+  id: '/auth/callback',
+  path: '/auth/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppVerificationRoute = AppVerificationRouteImport.update({
@@ -56,9 +232,19 @@ const AppUsersRoute = AppUsersRouteImport.update({
   path: '/users',
   getParentRoute: () => AppRoute,
 } as any)
+const AppSupportRequestsRoute = AppSupportRequestsRouteImport.update({
+  id: '/support-requests',
+  path: '/support-requests',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppSettingsRoute = AppSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSaasAdminRoute = AppSaasAdminRouteImport.update({
+  id: '/saas-admin',
+  path: '/saas-admin',
   getParentRoute: () => AppRoute,
 } as any)
 const AppReportsRoute = AppReportsRouteImport.update({
@@ -76,9 +262,29 @@ const AppLocationsRoute = AppLocationsRouteImport.update({
   path: '/locations',
   getParentRoute: () => AppRoute,
 } as any)
+const AppLiveTrackingRoute = AppLiveTrackingRouteImport.update({
+  id: '/live-tracking',
+  path: '/live-tracking',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppIntegrationsRoute = AppIntegrationsRouteImport.update({
+  id: '/integrations',
+  path: '/integrations',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppGatePassRoute = AppGatePassRouteImport.update({
   id: '/gate-pass',
   path: '/gate-pass',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDomainsRoute = AppDomainsRouteImport.update({
+  id: '/domains',
+  path: '/domains',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDiagnosticsRoute = AppDiagnosticsRouteImport.update({
+  id: '/diagnostics',
+  path: '/diagnostics',
   getParentRoute: () => AppRoute,
 } as any)
 const AppDepreciationRoute = AppDepreciationRouteImport.update({
@@ -96,9 +302,19 @@ const AppCategoriesRoute = AppCategoriesRouteImport.update({
   path: '/categories',
   getParentRoute: () => AppRoute,
 } as any)
+const AppBuildersRoute = AppBuildersRouteImport.update({
+  id: '/builders',
+  path: '/builders',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppBranchesRoute = AppBranchesRouteImport.update({
   id: '/branches',
   path: '/branches',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppBillingRoute = AppBillingRouteImport.update({
+  id: '/billing',
+  path: '/billing',
   getParentRoute: () => AppRoute,
 } as any)
 const AppAuditRoute = AppAuditRouteImport.update({
@@ -111,126 +327,628 @@ const AppAssetsRoute = AppAssetsRouteImport.update({
   path: '/assets',
   getParentRoute: () => AppRoute,
 } as any)
+const AppAnalyticsRoute = AppAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSaasAdminIndexRoute = AppSaasAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppSaasAdminRoute,
+} as any)
+const AppSaasAdminUsersRoute = AppSaasAdminUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AppSaasAdminRoute,
+} as any)
+const AppSaasAdminUserActivityRoute =
+  AppSaasAdminUserActivityRouteImport.update({
+    id: '/user-activity',
+    path: '/user-activity',
+    getParentRoute: () => AppSaasAdminRoute,
+  } as any)
+const AppSaasAdminTrafficRoute = AppSaasAdminTrafficRouteImport.update({
+  id: '/traffic',
+  path: '/traffic',
+  getParentRoute: () => AppSaasAdminRoute,
+} as any)
+const AppSaasAdminSupportRecordsRoute =
+  AppSaasAdminSupportRecordsRouteImport.update({
+    id: '/support-records',
+    path: '/support-records',
+    getParentRoute: () => AppSaasAdminRoute,
+  } as any)
+const AppSaasAdminSupportAccessRoute =
+  AppSaasAdminSupportAccessRouteImport.update({
+    id: '/support-access',
+    path: '/support-access',
+    getParentRoute: () => AppSaasAdminRoute,
+  } as any)
+const AppSaasAdminStatisticsRoute = AppSaasAdminStatisticsRouteImport.update({
+  id: '/statistics',
+  path: '/statistics',
+  getParentRoute: () => AppSaasAdminRoute,
+} as any)
+const AppSaasAdminSocialLinksRoute = AppSaasAdminSocialLinksRouteImport.update({
+  id: '/social-links',
+  path: '/social-links',
+  getParentRoute: () => AppSaasAdminRoute,
+} as any)
+const AppSaasAdminSettingsRoute = AppSaasAdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AppSaasAdminRoute,
+} as any)
+const AppSaasAdminPolicyRoute = AppSaasAdminPolicyRouteImport.update({
+  id: '/policy',
+  path: '/policy',
+  getParentRoute: () => AppSaasAdminRoute,
+} as any)
+const AppSaasAdminPaymentGatewaysRoute =
+  AppSaasAdminPaymentGatewaysRouteImport.update({
+    id: '/payment-gateways',
+    path: '/payment-gateways',
+    getParentRoute: () => AppSaasAdminRoute,
+  } as any)
+const AppSaasAdminPartnersRoute = AppSaasAdminPartnersRouteImport.update({
+  id: '/partners',
+  path: '/partners',
+  getParentRoute: () => AppSaasAdminRoute,
+} as any)
+const AppSaasAdminOrganizationsRoute =
+  AppSaasAdminOrganizationsRouteImport.update({
+    id: '/organizations',
+    path: '/organizations',
+    getParentRoute: () => AppSaasAdminRoute,
+  } as any)
+const AppSaasAdminModulesRoute = AppSaasAdminModulesRouteImport.update({
+  id: '/modules',
+  path: '/modules',
+  getParentRoute: () => AppSaasAdminRoute,
+} as any)
+const AppSaasAdminLinksRoute = AppSaasAdminLinksRouteImport.update({
+  id: '/links',
+  path: '/links',
+  getParentRoute: () => AppSaasAdminRoute,
+} as any)
+const AppSaasAdminHeroImagesRoute = AppSaasAdminHeroImagesRouteImport.update({
+  id: '/hero-images',
+  path: '/hero-images',
+  getParentRoute: () => AppSaasAdminRoute,
+} as any)
+const AppSaasAdminEmailReportsRoute =
+  AppSaasAdminEmailReportsRouteImport.update({
+    id: '/email-reports',
+    path: '/email-reports',
+    getParentRoute: () => AppSaasAdminRoute,
+  } as any)
+const AppSaasAdminEmailRoute = AppSaasAdminEmailRouteImport.update({
+  id: '/email',
+  path: '/email',
+  getParentRoute: () => AppSaasAdminRoute,
+} as any)
+const AppSaasAdminContactRoute = AppSaasAdminContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => AppSaasAdminRoute,
+} as any)
+const AppSaasAdminCommunicationsRoute =
+  AppSaasAdminCommunicationsRouteImport.update({
+    id: '/communications',
+    path: '/communications',
+    getParentRoute: () => AppSaasAdminRoute,
+  } as any)
+const AppSaasAdminBusinessDashboardRoute =
+  AppSaasAdminBusinessDashboardRouteImport.update({
+    id: '/business-dashboard',
+    path: '/business-dashboard',
+    getParentRoute: () => AppSaasAdminRoute,
+  } as any)
+const AppSaasAdminBrandingRoute = AppSaasAdminBrandingRouteImport.update({
+  id: '/branding',
+  path: '/branding',
+  getParentRoute: () => AppSaasAdminRoute,
+} as any)
+const AppSaasAdminBackupsRoute = AppSaasAdminBackupsRouteImport.update({
+  id: '/backups',
+  path: '/backups',
+  getParentRoute: () => AppSaasAdminRoute,
+} as any)
+const AppSaasAdminAnalyticsRoute = AppSaasAdminAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => AppSaasAdminRoute,
+} as any)
+const AppSaasAdminAdministratorsRoute =
+  AppSaasAdminAdministratorsRouteImport.update({
+    id: '/administrators',
+    path: '/administrators',
+    getParentRoute: () => AppSaasAdminRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/api-docs': typeof ApiDocsRoute
+  '/asset-tracking-software': typeof AssetTrackingSoftwareRoute
+  '/asset-verification-software': typeof AssetVerificationSoftwareRoute
+  '/best-asset-management-software': typeof BestAssetManagementSoftwareRoute
+  '/confirm': typeof ConfirmRoute
+  '/confirm-login-email': typeof ConfirmLoginEmailRoute
+  '/contact': typeof ContactRoute
+  '/features': typeof FeaturesRoute
+  '/fixed-asset-management-africa': typeof FixedAssetManagementAfricaRoute
+  '/fixed-asset-register-software': typeof FixedAssetRegisterSoftwareRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/industries': typeof IndustriesRoute
   '/login': typeof LoginRoute
+  '/mfa': typeof MfaRoute
+  '/platform-workspace': typeof PlatformWorkspaceRoute
+  '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
+  '/register': typeof RegisterRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/solutions': typeof SolutionsRoute
+  '/terms': typeof TermsRoute
   '/welcome': typeof WelcomeRoute
+  '/analytics': typeof AppAnalyticsRoute
   '/assets': typeof AppAssetsRoute
   '/audit': typeof AppAuditRoute
+  '/billing': typeof AppBillingRoute
   '/branches': typeof AppBranchesRoute
+  '/builders': typeof AppBuildersRoute
   '/categories': typeof AppCategoriesRoute
   '/dashboard': typeof AppDashboardRoute
   '/depreciation': typeof AppDepreciationRoute
+  '/diagnostics': typeof AppDiagnosticsRoute
+  '/domains': typeof AppDomainsRoute
   '/gate-pass': typeof AppGatePassRoute
+  '/integrations': typeof AppIntegrationsRoute
+  '/live-tracking': typeof AppLiveTrackingRoute
   '/locations': typeof AppLocationsRoute
   '/profile': typeof AppProfileRoute
   '/reports': typeof AppReportsRoute
+  '/saas-admin': typeof AppSaasAdminRouteWithChildren
   '/settings': typeof AppSettingsRoute
+  '/support-requests': typeof AppSupportRequestsRoute
   '/users': typeof AppUsersRoute
   '/verification': typeof AppVerificationRoute
+  '/auth/callback': typeof AuthCallbackRoute
+  '/auth/confirm': typeof AuthConfirmRoute
+  '/saas-admin/administrators': typeof AppSaasAdminAdministratorsRoute
+  '/saas-admin/analytics': typeof AppSaasAdminAnalyticsRoute
+  '/saas-admin/backups': typeof AppSaasAdminBackupsRoute
+  '/saas-admin/branding': typeof AppSaasAdminBrandingRoute
+  '/saas-admin/business-dashboard': typeof AppSaasAdminBusinessDashboardRoute
+  '/saas-admin/communications': typeof AppSaasAdminCommunicationsRoute
+  '/saas-admin/contact': typeof AppSaasAdminContactRoute
+  '/saas-admin/email': typeof AppSaasAdminEmailRoute
+  '/saas-admin/email-reports': typeof AppSaasAdminEmailReportsRoute
+  '/saas-admin/hero-images': typeof AppSaasAdminHeroImagesRoute
+  '/saas-admin/links': typeof AppSaasAdminLinksRoute
+  '/saas-admin/modules': typeof AppSaasAdminModulesRoute
+  '/saas-admin/organizations': typeof AppSaasAdminOrganizationsRoute
+  '/saas-admin/partners': typeof AppSaasAdminPartnersRoute
+  '/saas-admin/payment-gateways': typeof AppSaasAdminPaymentGatewaysRoute
+  '/saas-admin/policy': typeof AppSaasAdminPolicyRoute
+  '/saas-admin/settings': typeof AppSaasAdminSettingsRoute
+  '/saas-admin/social-links': typeof AppSaasAdminSocialLinksRoute
+  '/saas-admin/statistics': typeof AppSaasAdminStatisticsRoute
+  '/saas-admin/support-access': typeof AppSaasAdminSupportAccessRoute
+  '/saas-admin/support-records': typeof AppSaasAdminSupportRecordsRoute
+  '/saas-admin/traffic': typeof AppSaasAdminTrafficRoute
+  '/saas-admin/user-activity': typeof AppSaasAdminUserActivityRoute
+  '/saas-admin/users': typeof AppSaasAdminUsersRoute
+  '/saas-admin/': typeof AppSaasAdminIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/api-docs': typeof ApiDocsRoute
+  '/asset-tracking-software': typeof AssetTrackingSoftwareRoute
+  '/asset-verification-software': typeof AssetVerificationSoftwareRoute
+  '/best-asset-management-software': typeof BestAssetManagementSoftwareRoute
+  '/confirm': typeof ConfirmRoute
+  '/confirm-login-email': typeof ConfirmLoginEmailRoute
+  '/contact': typeof ContactRoute
+  '/features': typeof FeaturesRoute
+  '/fixed-asset-management-africa': typeof FixedAssetManagementAfricaRoute
+  '/fixed-asset-register-software': typeof FixedAssetRegisterSoftwareRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/industries': typeof IndustriesRoute
   '/login': typeof LoginRoute
+  '/mfa': typeof MfaRoute
+  '/platform-workspace': typeof PlatformWorkspaceRoute
+  '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
+  '/register': typeof RegisterRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/solutions': typeof SolutionsRoute
+  '/terms': typeof TermsRoute
   '/welcome': typeof WelcomeRoute
+  '/analytics': typeof AppAnalyticsRoute
   '/assets': typeof AppAssetsRoute
   '/audit': typeof AppAuditRoute
+  '/billing': typeof AppBillingRoute
   '/branches': typeof AppBranchesRoute
+  '/builders': typeof AppBuildersRoute
   '/categories': typeof AppCategoriesRoute
   '/dashboard': typeof AppDashboardRoute
   '/depreciation': typeof AppDepreciationRoute
+  '/diagnostics': typeof AppDiagnosticsRoute
+  '/domains': typeof AppDomainsRoute
   '/gate-pass': typeof AppGatePassRoute
+  '/integrations': typeof AppIntegrationsRoute
+  '/live-tracking': typeof AppLiveTrackingRoute
   '/locations': typeof AppLocationsRoute
   '/profile': typeof AppProfileRoute
   '/reports': typeof AppReportsRoute
   '/settings': typeof AppSettingsRoute
+  '/support-requests': typeof AppSupportRequestsRoute
   '/users': typeof AppUsersRoute
   '/verification': typeof AppVerificationRoute
+  '/auth/callback': typeof AuthCallbackRoute
+  '/auth/confirm': typeof AuthConfirmRoute
+  '/saas-admin/administrators': typeof AppSaasAdminAdministratorsRoute
+  '/saas-admin/analytics': typeof AppSaasAdminAnalyticsRoute
+  '/saas-admin/backups': typeof AppSaasAdminBackupsRoute
+  '/saas-admin/branding': typeof AppSaasAdminBrandingRoute
+  '/saas-admin/business-dashboard': typeof AppSaasAdminBusinessDashboardRoute
+  '/saas-admin/communications': typeof AppSaasAdminCommunicationsRoute
+  '/saas-admin/contact': typeof AppSaasAdminContactRoute
+  '/saas-admin/email': typeof AppSaasAdminEmailRoute
+  '/saas-admin/email-reports': typeof AppSaasAdminEmailReportsRoute
+  '/saas-admin/hero-images': typeof AppSaasAdminHeroImagesRoute
+  '/saas-admin/links': typeof AppSaasAdminLinksRoute
+  '/saas-admin/modules': typeof AppSaasAdminModulesRoute
+  '/saas-admin/organizations': typeof AppSaasAdminOrganizationsRoute
+  '/saas-admin/partners': typeof AppSaasAdminPartnersRoute
+  '/saas-admin/payment-gateways': typeof AppSaasAdminPaymentGatewaysRoute
+  '/saas-admin/policy': typeof AppSaasAdminPolicyRoute
+  '/saas-admin/settings': typeof AppSaasAdminSettingsRoute
+  '/saas-admin/social-links': typeof AppSaasAdminSocialLinksRoute
+  '/saas-admin/statistics': typeof AppSaasAdminStatisticsRoute
+  '/saas-admin/support-access': typeof AppSaasAdminSupportAccessRoute
+  '/saas-admin/support-records': typeof AppSaasAdminSupportRecordsRoute
+  '/saas-admin/traffic': typeof AppSaasAdminTrafficRoute
+  '/saas-admin/user-activity': typeof AppSaasAdminUserActivityRoute
+  '/saas-admin/users': typeof AppSaasAdminUsersRoute
+  '/saas-admin': typeof AppSaasAdminIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_app': typeof AppRouteWithChildren
+  '/about': typeof AboutRoute
+  '/api-docs': typeof ApiDocsRoute
+  '/asset-tracking-software': typeof AssetTrackingSoftwareRoute
+  '/asset-verification-software': typeof AssetVerificationSoftwareRoute
+  '/best-asset-management-software': typeof BestAssetManagementSoftwareRoute
+  '/confirm': typeof ConfirmRoute
+  '/confirm-login-email': typeof ConfirmLoginEmailRoute
+  '/contact': typeof ContactRoute
+  '/features': typeof FeaturesRoute
+  '/fixed-asset-management-africa': typeof FixedAssetManagementAfricaRoute
+  '/fixed-asset-register-software': typeof FixedAssetRegisterSoftwareRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/industries': typeof IndustriesRoute
   '/login': typeof LoginRoute
+  '/mfa': typeof MfaRoute
+  '/platform-workspace': typeof PlatformWorkspaceRoute
+  '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
+  '/register': typeof RegisterRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/solutions': typeof SolutionsRoute
+  '/terms': typeof TermsRoute
   '/welcome': typeof WelcomeRoute
+  '/_app/analytics': typeof AppAnalyticsRoute
   '/_app/assets': typeof AppAssetsRoute
   '/_app/audit': typeof AppAuditRoute
+  '/_app/billing': typeof AppBillingRoute
   '/_app/branches': typeof AppBranchesRoute
+  '/_app/builders': typeof AppBuildersRoute
   '/_app/categories': typeof AppCategoriesRoute
   '/_app/dashboard': typeof AppDashboardRoute
   '/_app/depreciation': typeof AppDepreciationRoute
+  '/_app/diagnostics': typeof AppDiagnosticsRoute
+  '/_app/domains': typeof AppDomainsRoute
   '/_app/gate-pass': typeof AppGatePassRoute
+  '/_app/integrations': typeof AppIntegrationsRoute
+  '/_app/live-tracking': typeof AppLiveTrackingRoute
   '/_app/locations': typeof AppLocationsRoute
   '/_app/profile': typeof AppProfileRoute
   '/_app/reports': typeof AppReportsRoute
+  '/_app/saas-admin': typeof AppSaasAdminRouteWithChildren
   '/_app/settings': typeof AppSettingsRoute
+  '/_app/support-requests': typeof AppSupportRequestsRoute
   '/_app/users': typeof AppUsersRoute
   '/_app/verification': typeof AppVerificationRoute
+  '/auth/callback': typeof AuthCallbackRoute
+  '/auth/confirm': typeof AuthConfirmRoute
+  '/_app/saas-admin/administrators': typeof AppSaasAdminAdministratorsRoute
+  '/_app/saas-admin/analytics': typeof AppSaasAdminAnalyticsRoute
+  '/_app/saas-admin/backups': typeof AppSaasAdminBackupsRoute
+  '/_app/saas-admin/branding': typeof AppSaasAdminBrandingRoute
+  '/_app/saas-admin/business-dashboard': typeof AppSaasAdminBusinessDashboardRoute
+  '/_app/saas-admin/communications': typeof AppSaasAdminCommunicationsRoute
+  '/_app/saas-admin/contact': typeof AppSaasAdminContactRoute
+  '/_app/saas-admin/email': typeof AppSaasAdminEmailRoute
+  '/_app/saas-admin/email-reports': typeof AppSaasAdminEmailReportsRoute
+  '/_app/saas-admin/hero-images': typeof AppSaasAdminHeroImagesRoute
+  '/_app/saas-admin/links': typeof AppSaasAdminLinksRoute
+  '/_app/saas-admin/modules': typeof AppSaasAdminModulesRoute
+  '/_app/saas-admin/organizations': typeof AppSaasAdminOrganizationsRoute
+  '/_app/saas-admin/partners': typeof AppSaasAdminPartnersRoute
+  '/_app/saas-admin/payment-gateways': typeof AppSaasAdminPaymentGatewaysRoute
+  '/_app/saas-admin/policy': typeof AppSaasAdminPolicyRoute
+  '/_app/saas-admin/settings': typeof AppSaasAdminSettingsRoute
+  '/_app/saas-admin/social-links': typeof AppSaasAdminSocialLinksRoute
+  '/_app/saas-admin/statistics': typeof AppSaasAdminStatisticsRoute
+  '/_app/saas-admin/support-access': typeof AppSaasAdminSupportAccessRoute
+  '/_app/saas-admin/support-records': typeof AppSaasAdminSupportRecordsRoute
+  '/_app/saas-admin/traffic': typeof AppSaasAdminTrafficRoute
+  '/_app/saas-admin/user-activity': typeof AppSaasAdminUserActivityRoute
+  '/_app/saas-admin/users': typeof AppSaasAdminUsersRoute
+  '/_app/saas-admin/': typeof AppSaasAdminIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
+    | '/api-docs'
+    | '/asset-tracking-software'
+    | '/asset-verification-software'
+    | '/best-asset-management-software'
+    | '/confirm'
+    | '/confirm-login-email'
+    | '/contact'
+    | '/features'
+    | '/fixed-asset-management-africa'
+    | '/fixed-asset-register-software'
+    | '/forgot-password'
+    | '/industries'
     | '/login'
+    | '/mfa'
+    | '/platform-workspace'
+    | '/pricing'
+    | '/privacy'
+    | '/register'
+    | '/reset-password'
+    | '/solutions'
+    | '/terms'
     | '/welcome'
+    | '/analytics'
     | '/assets'
     | '/audit'
+    | '/billing'
     | '/branches'
+    | '/builders'
     | '/categories'
     | '/dashboard'
     | '/depreciation'
+    | '/diagnostics'
+    | '/domains'
     | '/gate-pass'
+    | '/integrations'
+    | '/live-tracking'
     | '/locations'
     | '/profile'
     | '/reports'
+    | '/saas-admin'
     | '/settings'
+    | '/support-requests'
     | '/users'
     | '/verification'
+    | '/auth/callback'
+    | '/auth/confirm'
+    | '/saas-admin/administrators'
+    | '/saas-admin/analytics'
+    | '/saas-admin/backups'
+    | '/saas-admin/branding'
+    | '/saas-admin/business-dashboard'
+    | '/saas-admin/communications'
+    | '/saas-admin/contact'
+    | '/saas-admin/email'
+    | '/saas-admin/email-reports'
+    | '/saas-admin/hero-images'
+    | '/saas-admin/links'
+    | '/saas-admin/modules'
+    | '/saas-admin/organizations'
+    | '/saas-admin/partners'
+    | '/saas-admin/payment-gateways'
+    | '/saas-admin/policy'
+    | '/saas-admin/settings'
+    | '/saas-admin/social-links'
+    | '/saas-admin/statistics'
+    | '/saas-admin/support-access'
+    | '/saas-admin/support-records'
+    | '/saas-admin/traffic'
+    | '/saas-admin/user-activity'
+    | '/saas-admin/users'
+    | '/saas-admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
+    | '/api-docs'
+    | '/asset-tracking-software'
+    | '/asset-verification-software'
+    | '/best-asset-management-software'
+    | '/confirm'
+    | '/confirm-login-email'
+    | '/contact'
+    | '/features'
+    | '/fixed-asset-management-africa'
+    | '/fixed-asset-register-software'
+    | '/forgot-password'
+    | '/industries'
     | '/login'
+    | '/mfa'
+    | '/platform-workspace'
+    | '/pricing'
+    | '/privacy'
+    | '/register'
+    | '/reset-password'
+    | '/solutions'
+    | '/terms'
     | '/welcome'
+    | '/analytics'
     | '/assets'
     | '/audit'
+    | '/billing'
     | '/branches'
+    | '/builders'
     | '/categories'
     | '/dashboard'
     | '/depreciation'
+    | '/diagnostics'
+    | '/domains'
     | '/gate-pass'
+    | '/integrations'
+    | '/live-tracking'
     | '/locations'
     | '/profile'
     | '/reports'
     | '/settings'
+    | '/support-requests'
     | '/users'
     | '/verification'
+    | '/auth/callback'
+    | '/auth/confirm'
+    | '/saas-admin/administrators'
+    | '/saas-admin/analytics'
+    | '/saas-admin/backups'
+    | '/saas-admin/branding'
+    | '/saas-admin/business-dashboard'
+    | '/saas-admin/communications'
+    | '/saas-admin/contact'
+    | '/saas-admin/email'
+    | '/saas-admin/email-reports'
+    | '/saas-admin/hero-images'
+    | '/saas-admin/links'
+    | '/saas-admin/modules'
+    | '/saas-admin/organizations'
+    | '/saas-admin/partners'
+    | '/saas-admin/payment-gateways'
+    | '/saas-admin/policy'
+    | '/saas-admin/settings'
+    | '/saas-admin/social-links'
+    | '/saas-admin/statistics'
+    | '/saas-admin/support-access'
+    | '/saas-admin/support-records'
+    | '/saas-admin/traffic'
+    | '/saas-admin/user-activity'
+    | '/saas-admin/users'
+    | '/saas-admin'
   id:
     | '__root__'
     | '/'
     | '/_app'
+    | '/about'
+    | '/api-docs'
+    | '/asset-tracking-software'
+    | '/asset-verification-software'
+    | '/best-asset-management-software'
+    | '/confirm'
+    | '/confirm-login-email'
+    | '/contact'
+    | '/features'
+    | '/fixed-asset-management-africa'
+    | '/fixed-asset-register-software'
+    | '/forgot-password'
+    | '/industries'
     | '/login'
+    | '/mfa'
+    | '/platform-workspace'
+    | '/pricing'
+    | '/privacy'
+    | '/register'
+    | '/reset-password'
+    | '/solutions'
+    | '/terms'
     | '/welcome'
+    | '/_app/analytics'
     | '/_app/assets'
     | '/_app/audit'
+    | '/_app/billing'
     | '/_app/branches'
+    | '/_app/builders'
     | '/_app/categories'
     | '/_app/dashboard'
     | '/_app/depreciation'
+    | '/_app/diagnostics'
+    | '/_app/domains'
     | '/_app/gate-pass'
+    | '/_app/integrations'
+    | '/_app/live-tracking'
     | '/_app/locations'
     | '/_app/profile'
     | '/_app/reports'
+    | '/_app/saas-admin'
     | '/_app/settings'
+    | '/_app/support-requests'
     | '/_app/users'
     | '/_app/verification'
+    | '/auth/callback'
+    | '/auth/confirm'
+    | '/_app/saas-admin/administrators'
+    | '/_app/saas-admin/analytics'
+    | '/_app/saas-admin/backups'
+    | '/_app/saas-admin/branding'
+    | '/_app/saas-admin/business-dashboard'
+    | '/_app/saas-admin/communications'
+    | '/_app/saas-admin/contact'
+    | '/_app/saas-admin/email'
+    | '/_app/saas-admin/email-reports'
+    | '/_app/saas-admin/hero-images'
+    | '/_app/saas-admin/links'
+    | '/_app/saas-admin/modules'
+    | '/_app/saas-admin/organizations'
+    | '/_app/saas-admin/partners'
+    | '/_app/saas-admin/payment-gateways'
+    | '/_app/saas-admin/policy'
+    | '/_app/saas-admin/settings'
+    | '/_app/saas-admin/social-links'
+    | '/_app/saas-admin/statistics'
+    | '/_app/saas-admin/support-access'
+    | '/_app/saas-admin/support-records'
+    | '/_app/saas-admin/traffic'
+    | '/_app/saas-admin/user-activity'
+    | '/_app/saas-admin/users'
+    | '/_app/saas-admin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AppRoute: typeof AppRouteWithChildren
+  AboutRoute: typeof AboutRoute
+  ApiDocsRoute: typeof ApiDocsRoute
+  AssetTrackingSoftwareRoute: typeof AssetTrackingSoftwareRoute
+  AssetVerificationSoftwareRoute: typeof AssetVerificationSoftwareRoute
+  BestAssetManagementSoftwareRoute: typeof BestAssetManagementSoftwareRoute
+  ConfirmRoute: typeof ConfirmRoute
+  ConfirmLoginEmailRoute: typeof ConfirmLoginEmailRoute
+  ContactRoute: typeof ContactRoute
+  FeaturesRoute: typeof FeaturesRoute
+  FixedAssetManagementAfricaRoute: typeof FixedAssetManagementAfricaRoute
+  FixedAssetRegisterSoftwareRoute: typeof FixedAssetRegisterSoftwareRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
+  IndustriesRoute: typeof IndustriesRoute
   LoginRoute: typeof LoginRoute
+  MfaRoute: typeof MfaRoute
+  PlatformWorkspaceRoute: typeof PlatformWorkspaceRoute
+  PricingRoute: typeof PricingRoute
+  PrivacyRoute: typeof PrivacyRoute
+  RegisterRoute: typeof RegisterRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  SolutionsRoute: typeof SolutionsRoute
+  TermsRoute: typeof TermsRoute
   WelcomeRoute: typeof WelcomeRoute
+  AuthCallbackRoute: typeof AuthCallbackRoute
+  AuthConfirmRoute: typeof AuthConfirmRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -242,11 +960,158 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WelcomeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solutions': {
+      id: '/solutions'
+      path: '/solutions'
+      fullPath: '/solutions'
+      preLoaderRoute: typeof SolutionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform-workspace': {
+      id: '/platform-workspace'
+      path: '/platform-workspace'
+      fullPath: '/platform-workspace'
+      preLoaderRoute: typeof PlatformWorkspaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mfa': {
+      id: '/mfa'
+      path: '/mfa'
+      fullPath: '/mfa'
+      preLoaderRoute: typeof MfaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login': {
       id: '/login'
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries': {
+      id: '/industries'
+      path: '/industries'
+      fullPath: '/industries'
+      preLoaderRoute: typeof IndustriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fixed-asset-register-software': {
+      id: '/fixed-asset-register-software'
+      path: '/fixed-asset-register-software'
+      fullPath: '/fixed-asset-register-software'
+      preLoaderRoute: typeof FixedAssetRegisterSoftwareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fixed-asset-management-africa': {
+      id: '/fixed-asset-management-africa'
+      path: '/fixed-asset-management-africa'
+      fullPath: '/fixed-asset-management-africa'
+      preLoaderRoute: typeof FixedAssetManagementAfricaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/features': {
+      id: '/features'
+      path: '/features'
+      fullPath: '/features'
+      preLoaderRoute: typeof FeaturesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/confirm-login-email': {
+      id: '/confirm-login-email'
+      path: '/confirm-login-email'
+      fullPath: '/confirm-login-email'
+      preLoaderRoute: typeof ConfirmLoginEmailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/confirm': {
+      id: '/confirm'
+      path: '/confirm'
+      fullPath: '/confirm'
+      preLoaderRoute: typeof ConfirmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/best-asset-management-software': {
+      id: '/best-asset-management-software'
+      path: '/best-asset-management-software'
+      fullPath: '/best-asset-management-software'
+      preLoaderRoute: typeof BestAssetManagementSoftwareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/asset-verification-software': {
+      id: '/asset-verification-software'
+      path: '/asset-verification-software'
+      fullPath: '/asset-verification-software'
+      preLoaderRoute: typeof AssetVerificationSoftwareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/asset-tracking-software': {
+      id: '/asset-tracking-software'
+      path: '/asset-tracking-software'
+      fullPath: '/asset-tracking-software'
+      preLoaderRoute: typeof AssetTrackingSoftwareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api-docs': {
+      id: '/api-docs'
+      path: '/api-docs'
+      fullPath: '/api-docs'
+      preLoaderRoute: typeof ApiDocsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_app': {
@@ -263,6 +1128,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth/confirm': {
+      id: '/auth/confirm'
+      path: '/auth/confirm'
+      fullPath: '/auth/confirm'
+      preLoaderRoute: typeof AuthConfirmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/callback': {
+      id: '/auth/callback'
+      path: '/auth/callback'
+      fullPath: '/auth/callback'
+      preLoaderRoute: typeof AuthCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_app/verification': {
       id: '/_app/verification'
       path: '/verification'
@@ -277,11 +1156,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppUsersRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/support-requests': {
+      id: '/_app/support-requests'
+      path: '/support-requests'
+      fullPath: '/support-requests'
+      preLoaderRoute: typeof AppSupportRequestsRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/settings': {
       id: '/_app/settings'
       path: '/settings'
       fullPath: '/settings'
       preLoaderRoute: typeof AppSettingsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/saas-admin': {
+      id: '/_app/saas-admin'
+      path: '/saas-admin'
+      fullPath: '/saas-admin'
+      preLoaderRoute: typeof AppSaasAdminRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/reports': {
@@ -305,11 +1198,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppLocationsRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/live-tracking': {
+      id: '/_app/live-tracking'
+      path: '/live-tracking'
+      fullPath: '/live-tracking'
+      preLoaderRoute: typeof AppLiveTrackingRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/integrations': {
+      id: '/_app/integrations'
+      path: '/integrations'
+      fullPath: '/integrations'
+      preLoaderRoute: typeof AppIntegrationsRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/gate-pass': {
       id: '/_app/gate-pass'
       path: '/gate-pass'
       fullPath: '/gate-pass'
       preLoaderRoute: typeof AppGatePassRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/domains': {
+      id: '/_app/domains'
+      path: '/domains'
+      fullPath: '/domains'
+      preLoaderRoute: typeof AppDomainsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/diagnostics': {
+      id: '/_app/diagnostics'
+      path: '/diagnostics'
+      fullPath: '/diagnostics'
+      preLoaderRoute: typeof AppDiagnosticsRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/depreciation': {
@@ -333,11 +1254,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCategoriesRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/builders': {
+      id: '/_app/builders'
+      path: '/builders'
+      fullPath: '/builders'
+      preLoaderRoute: typeof AppBuildersRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/branches': {
       id: '/_app/branches'
       path: '/branches'
       fullPath: '/branches'
       preLoaderRoute: typeof AppBranchesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/billing': {
+      id: '/_app/billing'
+      path: '/billing'
+      fullPath: '/billing'
+      preLoaderRoute: typeof AppBillingRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/audit': {
@@ -354,37 +1289,297 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAssetsRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/analytics': {
+      id: '/_app/analytics'
+      path: '/analytics'
+      fullPath: '/analytics'
+      preLoaderRoute: typeof AppAnalyticsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/saas-admin/': {
+      id: '/_app/saas-admin/'
+      path: '/'
+      fullPath: '/saas-admin/'
+      preLoaderRoute: typeof AppSaasAdminIndexRouteImport
+      parentRoute: typeof AppSaasAdminRoute
+    }
+    '/_app/saas-admin/users': {
+      id: '/_app/saas-admin/users'
+      path: '/users'
+      fullPath: '/saas-admin/users'
+      preLoaderRoute: typeof AppSaasAdminUsersRouteImport
+      parentRoute: typeof AppSaasAdminRoute
+    }
+    '/_app/saas-admin/user-activity': {
+      id: '/_app/saas-admin/user-activity'
+      path: '/user-activity'
+      fullPath: '/saas-admin/user-activity'
+      preLoaderRoute: typeof AppSaasAdminUserActivityRouteImport
+      parentRoute: typeof AppSaasAdminRoute
+    }
+    '/_app/saas-admin/traffic': {
+      id: '/_app/saas-admin/traffic'
+      path: '/traffic'
+      fullPath: '/saas-admin/traffic'
+      preLoaderRoute: typeof AppSaasAdminTrafficRouteImport
+      parentRoute: typeof AppSaasAdminRoute
+    }
+    '/_app/saas-admin/support-records': {
+      id: '/_app/saas-admin/support-records'
+      path: '/support-records'
+      fullPath: '/saas-admin/support-records'
+      preLoaderRoute: typeof AppSaasAdminSupportRecordsRouteImport
+      parentRoute: typeof AppSaasAdminRoute
+    }
+    '/_app/saas-admin/support-access': {
+      id: '/_app/saas-admin/support-access'
+      path: '/support-access'
+      fullPath: '/saas-admin/support-access'
+      preLoaderRoute: typeof AppSaasAdminSupportAccessRouteImport
+      parentRoute: typeof AppSaasAdminRoute
+    }
+    '/_app/saas-admin/statistics': {
+      id: '/_app/saas-admin/statistics'
+      path: '/statistics'
+      fullPath: '/saas-admin/statistics'
+      preLoaderRoute: typeof AppSaasAdminStatisticsRouteImport
+      parentRoute: typeof AppSaasAdminRoute
+    }
+    '/_app/saas-admin/social-links': {
+      id: '/_app/saas-admin/social-links'
+      path: '/social-links'
+      fullPath: '/saas-admin/social-links'
+      preLoaderRoute: typeof AppSaasAdminSocialLinksRouteImport
+      parentRoute: typeof AppSaasAdminRoute
+    }
+    '/_app/saas-admin/settings': {
+      id: '/_app/saas-admin/settings'
+      path: '/settings'
+      fullPath: '/saas-admin/settings'
+      preLoaderRoute: typeof AppSaasAdminSettingsRouteImport
+      parentRoute: typeof AppSaasAdminRoute
+    }
+    '/_app/saas-admin/policy': {
+      id: '/_app/saas-admin/policy'
+      path: '/policy'
+      fullPath: '/saas-admin/policy'
+      preLoaderRoute: typeof AppSaasAdminPolicyRouteImport
+      parentRoute: typeof AppSaasAdminRoute
+    }
+    '/_app/saas-admin/payment-gateways': {
+      id: '/_app/saas-admin/payment-gateways'
+      path: '/payment-gateways'
+      fullPath: '/saas-admin/payment-gateways'
+      preLoaderRoute: typeof AppSaasAdminPaymentGatewaysRouteImport
+      parentRoute: typeof AppSaasAdminRoute
+    }
+    '/_app/saas-admin/partners': {
+      id: '/_app/saas-admin/partners'
+      path: '/partners'
+      fullPath: '/saas-admin/partners'
+      preLoaderRoute: typeof AppSaasAdminPartnersRouteImport
+      parentRoute: typeof AppSaasAdminRoute
+    }
+    '/_app/saas-admin/organizations': {
+      id: '/_app/saas-admin/organizations'
+      path: '/organizations'
+      fullPath: '/saas-admin/organizations'
+      preLoaderRoute: typeof AppSaasAdminOrganizationsRouteImport
+      parentRoute: typeof AppSaasAdminRoute
+    }
+    '/_app/saas-admin/modules': {
+      id: '/_app/saas-admin/modules'
+      path: '/modules'
+      fullPath: '/saas-admin/modules'
+      preLoaderRoute: typeof AppSaasAdminModulesRouteImport
+      parentRoute: typeof AppSaasAdminRoute
+    }
+    '/_app/saas-admin/links': {
+      id: '/_app/saas-admin/links'
+      path: '/links'
+      fullPath: '/saas-admin/links'
+      preLoaderRoute: typeof AppSaasAdminLinksRouteImport
+      parentRoute: typeof AppSaasAdminRoute
+    }
+    '/_app/saas-admin/hero-images': {
+      id: '/_app/saas-admin/hero-images'
+      path: '/hero-images'
+      fullPath: '/saas-admin/hero-images'
+      preLoaderRoute: typeof AppSaasAdminHeroImagesRouteImport
+      parentRoute: typeof AppSaasAdminRoute
+    }
+    '/_app/saas-admin/email-reports': {
+      id: '/_app/saas-admin/email-reports'
+      path: '/email-reports'
+      fullPath: '/saas-admin/email-reports'
+      preLoaderRoute: typeof AppSaasAdminEmailReportsRouteImport
+      parentRoute: typeof AppSaasAdminRoute
+    }
+    '/_app/saas-admin/email': {
+      id: '/_app/saas-admin/email'
+      path: '/email'
+      fullPath: '/saas-admin/email'
+      preLoaderRoute: typeof AppSaasAdminEmailRouteImport
+      parentRoute: typeof AppSaasAdminRoute
+    }
+    '/_app/saas-admin/contact': {
+      id: '/_app/saas-admin/contact'
+      path: '/contact'
+      fullPath: '/saas-admin/contact'
+      preLoaderRoute: typeof AppSaasAdminContactRouteImport
+      parentRoute: typeof AppSaasAdminRoute
+    }
+    '/_app/saas-admin/communications': {
+      id: '/_app/saas-admin/communications'
+      path: '/communications'
+      fullPath: '/saas-admin/communications'
+      preLoaderRoute: typeof AppSaasAdminCommunicationsRouteImport
+      parentRoute: typeof AppSaasAdminRoute
+    }
+    '/_app/saas-admin/business-dashboard': {
+      id: '/_app/saas-admin/business-dashboard'
+      path: '/business-dashboard'
+      fullPath: '/saas-admin/business-dashboard'
+      preLoaderRoute: typeof AppSaasAdminBusinessDashboardRouteImport
+      parentRoute: typeof AppSaasAdminRoute
+    }
+    '/_app/saas-admin/branding': {
+      id: '/_app/saas-admin/branding'
+      path: '/branding'
+      fullPath: '/saas-admin/branding'
+      preLoaderRoute: typeof AppSaasAdminBrandingRouteImport
+      parentRoute: typeof AppSaasAdminRoute
+    }
+    '/_app/saas-admin/backups': {
+      id: '/_app/saas-admin/backups'
+      path: '/backups'
+      fullPath: '/saas-admin/backups'
+      preLoaderRoute: typeof AppSaasAdminBackupsRouteImport
+      parentRoute: typeof AppSaasAdminRoute
+    }
+    '/_app/saas-admin/analytics': {
+      id: '/_app/saas-admin/analytics'
+      path: '/analytics'
+      fullPath: '/saas-admin/analytics'
+      preLoaderRoute: typeof AppSaasAdminAnalyticsRouteImport
+      parentRoute: typeof AppSaasAdminRoute
+    }
+    '/_app/saas-admin/administrators': {
+      id: '/_app/saas-admin/administrators'
+      path: '/administrators'
+      fullPath: '/saas-admin/administrators'
+      preLoaderRoute: typeof AppSaasAdminAdministratorsRouteImport
+      parentRoute: typeof AppSaasAdminRoute
+    }
   }
 }
 
+interface AppSaasAdminRouteChildren {
+  AppSaasAdminAdministratorsRoute: typeof AppSaasAdminAdministratorsRoute
+  AppSaasAdminAnalyticsRoute: typeof AppSaasAdminAnalyticsRoute
+  AppSaasAdminBackupsRoute: typeof AppSaasAdminBackupsRoute
+  AppSaasAdminBrandingRoute: typeof AppSaasAdminBrandingRoute
+  AppSaasAdminBusinessDashboardRoute: typeof AppSaasAdminBusinessDashboardRoute
+  AppSaasAdminCommunicationsRoute: typeof AppSaasAdminCommunicationsRoute
+  AppSaasAdminContactRoute: typeof AppSaasAdminContactRoute
+  AppSaasAdminEmailRoute: typeof AppSaasAdminEmailRoute
+  AppSaasAdminEmailReportsRoute: typeof AppSaasAdminEmailReportsRoute
+  AppSaasAdminHeroImagesRoute: typeof AppSaasAdminHeroImagesRoute
+  AppSaasAdminLinksRoute: typeof AppSaasAdminLinksRoute
+  AppSaasAdminModulesRoute: typeof AppSaasAdminModulesRoute
+  AppSaasAdminOrganizationsRoute: typeof AppSaasAdminOrganizationsRoute
+  AppSaasAdminPartnersRoute: typeof AppSaasAdminPartnersRoute
+  AppSaasAdminPaymentGatewaysRoute: typeof AppSaasAdminPaymentGatewaysRoute
+  AppSaasAdminPolicyRoute: typeof AppSaasAdminPolicyRoute
+  AppSaasAdminSettingsRoute: typeof AppSaasAdminSettingsRoute
+  AppSaasAdminSocialLinksRoute: typeof AppSaasAdminSocialLinksRoute
+  AppSaasAdminStatisticsRoute: typeof AppSaasAdminStatisticsRoute
+  AppSaasAdminSupportAccessRoute: typeof AppSaasAdminSupportAccessRoute
+  AppSaasAdminSupportRecordsRoute: typeof AppSaasAdminSupportRecordsRoute
+  AppSaasAdminTrafficRoute: typeof AppSaasAdminTrafficRoute
+  AppSaasAdminUserActivityRoute: typeof AppSaasAdminUserActivityRoute
+  AppSaasAdminUsersRoute: typeof AppSaasAdminUsersRoute
+  AppSaasAdminIndexRoute: typeof AppSaasAdminIndexRoute
+}
+
+const AppSaasAdminRouteChildren: AppSaasAdminRouteChildren = {
+  AppSaasAdminAdministratorsRoute: AppSaasAdminAdministratorsRoute,
+  AppSaasAdminAnalyticsRoute: AppSaasAdminAnalyticsRoute,
+  AppSaasAdminBackupsRoute: AppSaasAdminBackupsRoute,
+  AppSaasAdminBrandingRoute: AppSaasAdminBrandingRoute,
+  AppSaasAdminBusinessDashboardRoute: AppSaasAdminBusinessDashboardRoute,
+  AppSaasAdminCommunicationsRoute: AppSaasAdminCommunicationsRoute,
+  AppSaasAdminContactRoute: AppSaasAdminContactRoute,
+  AppSaasAdminEmailRoute: AppSaasAdminEmailRoute,
+  AppSaasAdminEmailReportsRoute: AppSaasAdminEmailReportsRoute,
+  AppSaasAdminHeroImagesRoute: AppSaasAdminHeroImagesRoute,
+  AppSaasAdminLinksRoute: AppSaasAdminLinksRoute,
+  AppSaasAdminModulesRoute: AppSaasAdminModulesRoute,
+  AppSaasAdminOrganizationsRoute: AppSaasAdminOrganizationsRoute,
+  AppSaasAdminPartnersRoute: AppSaasAdminPartnersRoute,
+  AppSaasAdminPaymentGatewaysRoute: AppSaasAdminPaymentGatewaysRoute,
+  AppSaasAdminPolicyRoute: AppSaasAdminPolicyRoute,
+  AppSaasAdminSettingsRoute: AppSaasAdminSettingsRoute,
+  AppSaasAdminSocialLinksRoute: AppSaasAdminSocialLinksRoute,
+  AppSaasAdminStatisticsRoute: AppSaasAdminStatisticsRoute,
+  AppSaasAdminSupportAccessRoute: AppSaasAdminSupportAccessRoute,
+  AppSaasAdminSupportRecordsRoute: AppSaasAdminSupportRecordsRoute,
+  AppSaasAdminTrafficRoute: AppSaasAdminTrafficRoute,
+  AppSaasAdminUserActivityRoute: AppSaasAdminUserActivityRoute,
+  AppSaasAdminUsersRoute: AppSaasAdminUsersRoute,
+  AppSaasAdminIndexRoute: AppSaasAdminIndexRoute,
+}
+
+const AppSaasAdminRouteWithChildren = AppSaasAdminRoute._addFileChildren(
+  AppSaasAdminRouteChildren,
+)
+
 interface AppRouteChildren {
+  AppAnalyticsRoute: typeof AppAnalyticsRoute
   AppAssetsRoute: typeof AppAssetsRoute
   AppAuditRoute: typeof AppAuditRoute
+  AppBillingRoute: typeof AppBillingRoute
   AppBranchesRoute: typeof AppBranchesRoute
+  AppBuildersRoute: typeof AppBuildersRoute
   AppCategoriesRoute: typeof AppCategoriesRoute
   AppDashboardRoute: typeof AppDashboardRoute
   AppDepreciationRoute: typeof AppDepreciationRoute
+  AppDiagnosticsRoute: typeof AppDiagnosticsRoute
+  AppDomainsRoute: typeof AppDomainsRoute
   AppGatePassRoute: typeof AppGatePassRoute
+  AppIntegrationsRoute: typeof AppIntegrationsRoute
+  AppLiveTrackingRoute: typeof AppLiveTrackingRoute
   AppLocationsRoute: typeof AppLocationsRoute
   AppProfileRoute: typeof AppProfileRoute
   AppReportsRoute: typeof AppReportsRoute
+  AppSaasAdminRoute: typeof AppSaasAdminRouteWithChildren
   AppSettingsRoute: typeof AppSettingsRoute
+  AppSupportRequestsRoute: typeof AppSupportRequestsRoute
   AppUsersRoute: typeof AppUsersRoute
   AppVerificationRoute: typeof AppVerificationRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppAnalyticsRoute: AppAnalyticsRoute,
   AppAssetsRoute: AppAssetsRoute,
   AppAuditRoute: AppAuditRoute,
+  AppBillingRoute: AppBillingRoute,
   AppBranchesRoute: AppBranchesRoute,
+  AppBuildersRoute: AppBuildersRoute,
   AppCategoriesRoute: AppCategoriesRoute,
   AppDashboardRoute: AppDashboardRoute,
   AppDepreciationRoute: AppDepreciationRoute,
+  AppDiagnosticsRoute: AppDiagnosticsRoute,
+  AppDomainsRoute: AppDomainsRoute,
   AppGatePassRoute: AppGatePassRoute,
+  AppIntegrationsRoute: AppIntegrationsRoute,
+  AppLiveTrackingRoute: AppLiveTrackingRoute,
   AppLocationsRoute: AppLocationsRoute,
   AppProfileRoute: AppProfileRoute,
   AppReportsRoute: AppReportsRoute,
+  AppSaasAdminRoute: AppSaasAdminRouteWithChildren,
   AppSettingsRoute: AppSettingsRoute,
+  AppSupportRequestsRoute: AppSupportRequestsRoute,
   AppUsersRoute: AppUsersRoute,
   AppVerificationRoute: AppVerificationRoute,
 }
@@ -394,8 +1589,31 @@ const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppRoute: AppRouteWithChildren,
+  AboutRoute: AboutRoute,
+  ApiDocsRoute: ApiDocsRoute,
+  AssetTrackingSoftwareRoute: AssetTrackingSoftwareRoute,
+  AssetVerificationSoftwareRoute: AssetVerificationSoftwareRoute,
+  BestAssetManagementSoftwareRoute: BestAssetManagementSoftwareRoute,
+  ConfirmRoute: ConfirmRoute,
+  ConfirmLoginEmailRoute: ConfirmLoginEmailRoute,
+  ContactRoute: ContactRoute,
+  FeaturesRoute: FeaturesRoute,
+  FixedAssetManagementAfricaRoute: FixedAssetManagementAfricaRoute,
+  FixedAssetRegisterSoftwareRoute: FixedAssetRegisterSoftwareRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
+  IndustriesRoute: IndustriesRoute,
   LoginRoute: LoginRoute,
+  MfaRoute: MfaRoute,
+  PlatformWorkspaceRoute: PlatformWorkspaceRoute,
+  PricingRoute: PricingRoute,
+  PrivacyRoute: PrivacyRoute,
+  RegisterRoute: RegisterRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  SolutionsRoute: SolutionsRoute,
+  TermsRoute: TermsRoute,
   WelcomeRoute: WelcomeRoute,
+  AuthCallbackRoute: AuthCallbackRoute,
+  AuthConfirmRoute: AuthConfirmRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

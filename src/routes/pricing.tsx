@@ -43,9 +43,9 @@ function PricingPage(){
    return rank(a.id)-rank(b.id);
  });
  return <PublicShell><main><PublicPageHero page="pricing" />
- <section className="bg-[#f4f6f6] px-4 py-10 sm:px-8 sm:py-14"><div className="mx-auto af-content-fluid">
+ <section className="af-v4-pricing bg-[#f6f4fc] px-4 py-10 sm:px-8 sm:py-14"><div className="mx-auto af-content-fluid">
    <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-     <div className="min-w-0"><h2 className="text-xl font-semibold tracking-tight text-[#263a44] sm:text-2xl">Choose your plan</h2><p className="mt-1 text-sm text-[#62737d]">Clear pricing, with capabilities that grow with your team.</p></div>
+     <div className="min-w-0"><h2 className="text-xl font-semibold tracking-tight text-[#263a44] sm:text-2xl">Choose your plan</h2><p className="mt-1 text-sm text-[#62737d]">Plans that grow with your team.</p></div>
      <div className="flex w-fit max-w-full flex-wrap items-center gap-2">
        <select value={currency} onChange={e=>setCurrency(e.target.value as "USD"|"UGX")} aria-label="Currency"
          className="h-10 rounded-lg border border-[#dbe2e3] bg-white px-3 text-sm"><option value="USD">USD</option><option value="UGX" disabled={!data?.fxRate}>UGX</option></select>
@@ -81,7 +81,7 @@ function PricingPage(){
    </div>}
    {data&&!isLoading&&!error&&<div className="mt-7 rounded-xl border border-[#dde5e5] bg-white/80 p-5">
      <h2 className="text-base font-semibold">Need additional capacity?</h2>
-     <p className="mt-2 text-sm leading-6 text-[#60737d]">Each plan includes users and assets. Additional seats and optional modules are available as your organisation grows.</p>
+     <p className="mt-2 text-sm leading-6 text-[#60737d]">Add seats or assets as your organisation grows.</p>
      <p className="mt-2 text-xs leading-5 text-[#667982]">Additional user: {display(data.extraUserPrice)}. Extra asset block: {data.extraAssetBlockSize.toLocaleString()} assets for {display(data.extraAssetBlockPrice)}.</p>
    </div>}
  </div></section>
